@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>중1·고1 영어 상황극</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f2f5f3; --card:#ffffff; --ink:#17252e; --ink2:#4a5a63; --line:#dde4e0;
+  --teal:#0f766e; --teal-soft:#e2f2ef; --coral:#d9501e; --coral-soft:#fdeee7;
+  --amber:#9a6a00; --amber-soft:#fdf3d7; --chip:#e8edea;
+  --shadow:0 1px 3px rgba(23,37,46,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f161b; --card:#1a262e; --ink:#e9f0ed; --ink2:#a9bab2; --line:#2c3c44;
+    --teal:#2dd4bf; --teal-soft:#123b36; --coral:#ff8a5c; --coral-soft:#40241a;
+    --amber:#f5c04e; --amber-soft:#3a2f10; --chip:#24343c;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.55}
+button,[role="button"],select,input{min-height:2.5rem}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--teal)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+
+/* header */
+header{padding:22px 0 6px}
+header h1{font-family:"Noto Serif KR",serif;font-size:1.65rem;font-weight:900;margin:0 0 4px;letter-spacing:-.01em}
+header .sub{color:var(--ink2);font-size:.92rem;margin:0 0 12px}
+.counts{display:flex;gap:8px;flex-wrap:wrap}
+.count-pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.86rem;font-weight:700;box-shadow:var(--shadow)}
+.count-pill b{color:var(--teal)}
+.count-pill.h1 b{color:var(--coral)}
+
+/* main tabs */
+.tabs{display:flex;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:none;padding:10px 16px;font-size:1rem;font-weight:700;color:var(--ink2);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;min-height:2.75rem}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--teal)}
+.tab.h1tab[aria-selected="true"]{border-bottom-color:var(--coral)}
+
+/* EBS notice */
+.ebs{margin:16px 0 4px;background:var(--teal-soft);border-radius:10px;padding:10px 14px;font-size:.88rem}
+.ebs.h1{background:var(--coral-soft)}
+.ebs a{font-weight:700}
+
+/* week nav */
+.weeknav{margin:14px 0 6px}
+.weekrow{display:flex;align-items:center;gap:8px}
+.weekbtn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;font-weight:700;font-size:.88rem;box-shadow:var(--shadow)}
+.weekbtn:disabled{opacity:.35;cursor:default}
+.weeklabel{flex:1;text-align:center;font-weight:900;font-size:.98rem}
+.weekchips{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
+.weekchips::-webkit-scrollbar{display:none}
+.wchip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700;white-space:nowrap;min-height:2.25rem}
+.wchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.datechips{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 2px;scrollbar-width:none}
+.datechips::-webkit-scrollbar{display:none}
+.dchip{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font-size:.85rem;font-weight:700;white-space:nowrap;min-height:2.5rem}
+.dchip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.dchip.on.h1{background:var(--coral);border-color:var(--coral)}
+
+/* controls */
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.controls input[type="search"]{flex:1 1 180px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:.95rem;background:var(--card);color:var(--ink);font-family:inherit}
+.controls select{border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:.92rem;background:var(--card);color:var(--ink);font-family:inherit}
+.review-toggle{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 14px;font-weight:700;font-size:.9rem;box-shadow:var(--shadow)}
+.review-toggle.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+body.review-on .hideable{display:none}
+.review-hint{font-size:.84rem;color:var(--ink2);margin:2px 0 0}
+
+/* roleplay cards */
+.dayhead{display:flex;align-items:baseline;gap:10px;margin:22px 0 4px}
+.dayhead h2{font-family:"Noto Serif KR",serif;font-size:1.2rem;margin:0}
+.dayhead span{color:var(--ink2);font-size:.86rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:14px 0;box-shadow:var(--shadow)}
+.card.done{border-color:var(--teal)}
+.situation{font-size:.88rem;color:var(--ink2);margin:0 0 2px}
+.card h3{font-family:"Noto Serif KR",serif;font-size:1.18rem;margin:0 0 4px}
+.cat{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:700;color:var(--ink2);margin-bottom:10px}
+.line{padding:10px 0;border-top:1px dashed var(--line)}
+.line:first-of-type{border-top:0}
+.speaker{display:inline-block;min-width:1.7rem;text-align:center;border-radius:6px;font-weight:900;font-size:.8rem;padding:2px 7px;margin-right:8px;background:var(--teal-soft);color:var(--teal);vertical-align:2px}
+.speaker.b{background:var(--coral-soft);color:var(--coral)}
+.en{font-size:1.06rem;font-weight:700}
+.listen{border:1px solid var(--line);background:var(--card);border-radius:999px;width:2.5rem;height:2.5rem;min-height:2.5rem;font-size:1rem;vertical-align:-9px;margin-left:8px;box-shadow:var(--shadow)}
+.ko{margin:5px 0 0;color:var(--ink);font-size:.95rem}
+.pron{margin:3px 0 0;color:var(--ink2);font-size:.9rem}
+.pron b{color:var(--teal)}
+.words{margin:4px 0 0;color:var(--ink2);font-size:.86rem}
+.uknote{margin:3px 0 0;color:var(--ink2);font-size:.8rem;font-style:italic}
+.num{display:inline-block;font-size:.72rem;font-weight:900;border:1px solid var(--line);border-radius:50%;width:1.05rem;height:1.05rem;line-height:1.05rem;text-align:center;margin-right:5px;color:var(--ink2);vertical-align:1px}
+.grammar{margin:12px 0 0;background:var(--amber-soft);border-radius:8px;padding:9px 12px;font-size:.88rem}
+.grammar b{color:var(--amber)}
+.cardfoot{display:flex;justify-content:flex-end;margin-top:10px}
+.donebtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.88rem}
+.donebtn.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.empty{padding:32px 0;text-align:center;color:var(--ink2)}
+
+/* words */
+.cov{margin:16px 0 4px}
+.covbar{height:10px;background:var(--chip);border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.covfill{height:100%;background:var(--teal);border-radius:999px}
+.covfill.h1{background:var(--coral)}
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0 8px}
+.witem{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow)}
+.witem .w{font-weight:900;font-size:1rem}
+.witem .m{color:var(--ink2);font-size:.86rem}
+.witem .p{color:var(--teal);font-size:.82rem}
+section h2.sec{font-family:"Noto Serif KR",serif;font-size:1.25rem;margin:24px 0 4px}
+
+/* pron cards */
+.proncard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;box-shadow:var(--shadow)}
+.proncard h3{margin:0 0 6px;font-size:1.05rem}
+.proncard p{margin:4px 0;font-size:.93rem}
+.proncard .ex{background:var(--teal-soft);border-radius:8px;padding:8px 12px;font-size:.9rem;margin-top:8px}
+
+/* quiz */
+.quizbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin:16px 0;box-shadow:var(--shadow)}
+.quizbox .qprompt{font-size:1.15rem;font-weight:700;margin:10px 0 4px}
+.quizbox .qsit{color:var(--ink2);font-size:.88rem}
+.quizbox input[type="text"]{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-size:1rem;background:var(--bg);color:var(--ink);font-family:inherit;margin:10px 0}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap}
+.qbtn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 16px;font-weight:700;font-size:.92rem;box-shadow:var(--shadow)}
+.qbtn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.qfeedback{margin:12px 0 0;font-weight:700;min-height:1.4em}
+.qfeedback.ok{color:var(--teal)}
+.qfeedback.no{color:var(--coral)}
+.qanswer{margin:6px 0 0;color:var(--ink2);font-size:.92rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:9px 14px;font-weight:700;font-size:.9rem;color:var(--ink2)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+footer{margin-top:40px;color:var(--ink2);font-size:.82rem;text-align:center}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>중1·고1 영어 상황극</h1>
+    <p class="sub">학교 영어 상황극을 날짜별로 모아 공부하는 페이지예요. 매일 새 배치가 쌓입니다.</p>
+    <div class="counts">
+      <span class="count-pill">중1 누적 <b id="countM1">0개</b></span>
+      <span class="count-pill h1">고1 누적 <b id="countH1">0개</b></span>
+      <span class="count-pill">단어 <b id="countW">0개</b></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="학습 탭">
+    <button class="tab" role="tab" data-tab="m1" aria-selected="true">중1</button>
+    <button class="tab h1tab" role="tab" data-tab="h1" aria-selected="false">고1</button>
+    <button class="tab" role="tab" data-tab="words" aria-selected="false">단어</button>
+    <button class="tab" role="tab" data-tab="pron" aria-selected="false">발음</button>
+    <button class="tab" role="tab" data-tab="quiz" aria-selected="false">퀴즈</button>
+  </nav>
+
+  <!-- level views -->
+  <section id="view-level">
+    <div class="ebs" id="ebsBox"></div>
+
+    <div class="weeknav" id="weekNav">
+      <div class="weekrow">
+        <button class="weekbtn" id="prevWeek" type="button">← 이전 주</button>
+        <div class="weeklabel" id="weekLabel"></div>
+        <button class="weekbtn" id="nextWeek" type="button">다음 주 →</button>
+      </div>
+      <div class="weekchips" id="weekChips"></div>
+      <div class="datechips" id="dateChips"></div>
+    </div>
+
+    <div class="controls">
+      <input type="search" id="searchBox" placeholder="제목·상황·영어 문장으로 검색" aria-label="검색" />
+      <select id="catFilter" aria-label="카테고리 필터"><option value="">전체 카테고리</option></select>
+      <button class="review-toggle" id="reviewToggle" type="button">복습 모드: 끄기</button>
+    </div>
+    <p class="review-hint">복습 모드를 켜면 뜻·발음·단어 풀이가 가려져요. 먼저 영어로 떠올려 보고, 카드마다 눌러서 확인하세요.</p>
+
+    <div id="dayList"></div>
+  </section>
+
+  <!-- words view -->
+  <section id="view-words" class="hidden">
+    <h2 class="sec">지금까지 만난 단어</h2>
+    <div id="wordSections"></div>
+  </section>
+
+  <!-- pronunciation view -->
+  <section id="view-pron" class="hidden">
+    <h2 class="sec">발음 규칙 — 강세·연음·리듬</h2>
+    <p style="color:var(--ink2);font-size:.92rem;margin:0">한글 발음 표기는 실제 소리를 흉내 낸 거예요. 규칙을 알면 처음 보는 문장도 자연스럽게 읽을 수 있어요.</p>
+    <div id="pronList"></div>
+  </section>
+
+  <!-- quiz view -->
+  <section id="view-quiz" class="hidden">
+    <h2 class="sec">퀴즈 — 직접 써 보며 외우기</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <div class="seg" id="quizLevelSeg">
+        <button type="button" data-lv="m1" class="on">중1</button>
+        <button type="button" data-lv="h1">고1</button>
+      </div>
+      <div class="seg" id="quizModeSeg">
+        <button type="button" data-mode="en" class="on">뜻 보고 영어 쓰기</button>
+        <button type="button" data-mode="ko">영어 보고 뜻 쓰기</button>
+      </div>
+    </div>
+    <div class="quizbox">
+      <div class="qsit" id="qSit"></div>
+      <div class="qprompt" id="qPrompt"></div>
+      <input type="text" id="qInput" placeholder="여기에 답을 입력하세요" autocomplete="off" />
+      <div class="qbtns">
+        <button class="qbtn primary" id="qCheck" type="button">채점하기</button>
+        <button class="qbtn" id="qHint" type="button">힌트</button>
+        <button class="qbtn" id="qShow" type="button">정답 보기</button>
+        <button class="qbtn" id="qRetry" type="button">다시 시도</button>
+        <button class="qbtn" id="qNext" type="button">다음 문제 →</button>
+      </div>
+      <p class="qfeedback" id="qFeedback"></p>
+      <p class="qanswer" id="qAnswer"></p>
+      <p class="qanswer" id="qScore"></p>
+    </div>
+  </section>
+
+  <footer>자료는 학교 교육과정에 맞춰 새로 작성한 오리지널 상황극입니다.</footer>
+</div>
+
+<script>
+/* ============================================================
+   데이터 — 날짜별 배치 배열. 새 날짜는 BATCHES 맨 앞에 객체를
+   추가하면 주 네비게이션·검색·단어·퀴즈에 자동 반영됩니다.
+   lines: { s:"A"|"B", who:표시이름(선택), en, ko, pron, words, uk(선택) }
+   ============================================================ */
+var BATCHES = [
+{
+  date: "2026-11-27",
+  label: "11월 27일 (금)",
+  m1: [
+    { cat:"학교생활", situation:"새 학기 첫날, 짝에게 자기소개를 해요.", title:"Nice to Meet You", grammar:"be동사 — I'm / What's / are you 처럼 be동사로 자기소개와 질문을 만들어요.",
+      lines:[
+        {s:"A", en:"Hi, I'm Taeyang. What's your name?", ko:"안녕, 나는 태양이야. 너는 이름이 뭐니?", pron:"하이, 아임 태양. <b>왓츠</b> 유어 네임? — What's는 '왓츠'로 붙여 읽어요", words:"Hi 안녕 · I'm(=I am) 나는 ~이다 · What's(=What is) 무엇이니 · your 너의 · name 이름"},
+        {s:"B", en:"I'm Haneul. Nice to meet you.", ko:"나는 하늘이야. 만나서 반가워.", pron:"아임 하늘. 나이스 투 <b>미츄</b> — meet you는 '미츄'로 연음돼요", words:"Nice 좋은 · meet 만나다 · you 너를"},
+        {s:"A", en:"Nice to meet you, too. What class are you in?", ko:"나도 반가워. 너는 몇 반이야?", pron:"나이스 투 미츄, 투. 왓 클래스 아 유 인?", words:"too ~도 · class 반 · in ~에"},
+        {s:"B", en:"I'm in Class 3. How about you?", ko:"나는 3반이야. 너는?", pron:"아임 인 클래스 <b>쓰리</b>. 하우 어바웃 유? — three의 th는 혀끝을 살짝 물고 '쓰'", words:"How about you? 너는 어때?"}
+      ]},
+    { cat:"수업", situation:"시간표를 보고 다음 수업이 무엇인지 물어요.", title:"What's Next?", grammar:"의문사 What / Where — What class ~? 로 과목을, Where is ~? 로 장소를 물어요.",
+      lines:[
+        {s:"A", en:"What class do we have next?", ko:"다음 수업 뭐야?", pron:"왓 클래스 두 위 해브 <b>넥스트</b>?", words:"What 무엇 · class 수업 · have 있다 · next 다음"},
+        {s:"B", en:"We have math after lunch.", ko:"점심 뒤에 수학 있어.", pron:"위 해브 <b>매쓰</b> 애프터 런치 — math의 th도 혀끝을 살짝 물어요", words:"math 수학 · after ~뒤에 · lunch 점심"},
+        {s:"A", en:"Where is the math classroom?", ko:"수학 교실은 어디야?", pron:"웨어 이즈 더 매쓰 <b>클래스룸</b>?", words:"Where 어디 · classroom 교실"},
+        {s:"B", en:"It's on the second floor, next to the library.", ko:"2층이야, 도서관 옆에.", pron:"잇츠 온 더 <b>세컨드</b> 플로어, 넥스트 투 더 라이브러리", words:"second 두 번째의 · floor 층 · next to ~옆에 · library 도서관"}
+      ]},
+    { cat:"동아리", situation:"축구부 선배에게 가입 방법을 문의해요.", title:"Joining the Soccer Club", grammar:"조동사 can — Can I ~? 로 허락·가능을 묻고, 요일은 every + 요일로 말해요.",
+      lines:[
+        {s:"A", en:"Excuse me, can I join the soccer club?", ko:"저기요, 축구부에 가입할 수 있나요?", pron:"익스큐즈 미, <b>캐나이</b> 조인 더 사커 클럽? — Can I는 '캐나이'로 연음돼요", words:"Excuse me 실례합니다 · join 가입하다 · soccer 축구 · club 동아리"},
+        {s:"B", en:"Sure! We meet every Tuesday and Thursday.", ko:"물론이죠! 매주 화요일과 목요일에 모여요.", pron:"슈어! 위 밋 에브리 <b>튜즈데이</b> 앤 써즈데이", words:"Sure 물론이죠 · meet 모이다 · every 매~ · Tuesday 화요일 · Thursday 목요일"},
+        {s:"A", en:"Do I need to bring anything?", ko:"뭔가 가져와야 하나요?", pron:"두 아이 니드 투 브링 <b>애니씽</b>?", words:"need 필요하다 · bring 가져오다 · anything 무엇인가"},
+        {s:"B", en:"Just bring your sneakers and a water bottle.", ko:"운동화랑 물병만 가져오세요.", pron:"저스트 브링 유어 <b>스니커즈</b> 앤 어 워터 바틀", words:"just ~만 · sneakers 운동화 · bottle 병"}
+      ]},
+    { cat:"급식", situation:"친구에게 오늘 급식 메뉴를 물어요.", title:"What's for Lunch?", grammar:"What's for ~? — 식사 메뉴를 묻는 표현. There is ~ 로 '있다'를 말해요.",
+      lines:[
+        {s:"A", en:"What's for lunch today?", ko:"오늘 급식 뭐야?", pron:"<b>왓츠</b> 포 런치 투데이?", words:"for ~로 (메뉴) · today 오늘"},
+        {s:"B", en:"Rice, kimchi soup, and chicken.", ko:"밥, 김치찌개, 그리고 치킨이야.", pron:"라이스, 김치 <b>숩</b>, 앤 치킨", words:"rice 밥 · soup 국, 찌개 · chicken 닭고기"},
+        {s:"A", en:"That sounds delicious. Is there any dessert?", ko:"맛있겠다. 디저트 있어?", pron:"댓 사운즈 <b>딜리셔스</b>. 이즈 데어 애니 디저트?", words:"sound ~하게 들리다 · delicious 맛있는 · dessert 디저트"},
+        {s:"B", en:"Yes, we have yogurt today.", ko:"응, 오늘 요구르트 있어.", pron:"예스, 위 해브 <b>요거트</b> 투데이", words:"yogurt 요구르트"}
+      ]},
+    { cat:"수업", situation:"수업 중 모르는 단어를 선생님께 여쭤봐요.", title:"What Does It Mean?", grammar:"What does ~ mean? — 단어 뜻을 묻는 표현. Could you ~, please? 는 공손한 부탁이에요.",
+      lines:[
+        {s:"A", en:"Excuse me, what does \"brave\" mean?", ko:"선생님, brave가 무슨 뜻인가요?", pron:"익스큐즈 미, 왓 더즈 <b>브레이브</b> 민?", words:"does ~하다 (3인칭) · mean 의미하다 · brave 용감한"},
+        {s:"B", who:"선생님", en:"It means \"not afraid.\"", ko:"'두렵지 않은'이라는 뜻이야.", pron:"잇 민즈 낫 <b>어프레이드</b>", words:"afraid 두려운"},
+        {s:"A", en:"Could you say it one more time, please?", ko:"한 번만 더 말씀해 주시겠어요?", pron:"<b>쿠쥬</b> 세이 잇 원 모어 타임, 플리즈? — Could you는 '쿠쥬'로 연음돼요", words:"Could you ~? ~해 주시겠어요 · one more time 한 번 더"},
+        {s:"B", who:"선생님", en:"Of course. Brave means not afraid.", ko:"물론이지. Brave는 두렵지 않다는 뜻이야.", pron:"오브 <b>코스</b>. 브레이브 민즈 낫 어프레이드", words:"Of course 물론이죠"}
+      ]},
+    { cat:"도서관", situation:"도서관에서 책을 빌려요.", title:"At the Library", grammar:"I'd like to ~ — 'I want'보다 정중한 희망 표현. How long ~? 으로 기간을 물어요.",
+      lines:[
+        {s:"A", en:"I'd like to borrow this book, please.", ko:"이 책을 빌리고 싶어요.", pron:"<b>아이드</b> 라이크 투 바로우 디스 북, 플리즈 — I'd는 '아이드'로 짧게", words:"I'd like to ~하고 싶어요 · borrow 빌리다 · book 책"},
+        {s:"B", who:"사서", en:"Sure. Can I see your student ID card?", ko:"네. 학생증을 보여 주시겠어요?", pron:"슈어. 캐나이 씨 유어 스튜던트 <b>아이디</b> 카드?", words:"student 학생 · ID card 신분증, 학생증"},
+        {s:"A", en:"Here you are. How long can I keep it?", ko:"여기요. 얼마나 빌릴 수 있어요?", pron:"히어 유 아. 하우 <b>롱</b> 캐나이 킵 잇?", words:"Here you are 여기 있어요 · How long 얼마나 오래 · keep 가지고 있다"},
+        {s:"B", who:"사서", en:"You can keep it for two weeks.", ko:"2주 동안 빌릴 수 있어요.", pron:"유 캔 킵 잇 포 투 <b>윅스</b>", words:"week 주"}
+      ]},
+    { cat:"친구", situation:"친구와 주말 점심 약속을 잡아요.", title:"Lunch Plans", grammar:"Let's ~ — 함께 하자는 제안. Are you free ~? 로 시간이 있는지 물어요.",
+      lines:[
+        {s:"A", en:"Are you free this Saturday?", ko:"이번 토요일에 시간 있어?", pron:"아 유 <b>프리</b> 디스 새터데이?", words:"free 한가한 · Saturday 토요일"},
+        {s:"B", en:"Yes, I am. Why?", ko:"응, 있어. 왜?", pron:"예스, 아이 앰. <b>와이</b>?", words:"Why 왜"},
+        {s:"A", en:"Let's have lunch together at the new noodle place.", ko:"새로 생긴 국수집에서 같이 점심 먹자.", pron:"렛츠 해브 런치 투게더 앳 더 뉴 <b>누들</b> 플레이스", words:"Let's ~하자 · together 함께 · noodle 국수 · place 장소, 가게"},
+        {s:"B", en:"Sounds good! Let's meet at twelve.", ko:"좋아! 12시에 만나자.", pron:"사운즈 굿! 렛츠 밋 앳 <b>트웰브</b>", words:"Sounds good 좋아, 괜찮아 · twelve 열둘, 12시"}
+      ]},
+    { cat:"체육", situation:"체육 시간 준비물을 확인해요.", title:"Getting Ready for P.E.", grammar:"because — 이유를 말하는 접속사. We need ~ 로 필요한 것을 말해요.",
+      lines:[
+        {s:"A", en:"What do we need for P.E. today?", ko:"오늘 체육 시간에 뭐가 필요해?", pron:"왓 두 위 니드 포 <b>피이</b> 투데이?", words:"P.E. 체육 (physical education) · need 필요하다"},
+        {s:"B", en:"We need our gym clothes and sneakers.", ko:"체육복이랑 운동화가 필요해.", pron:"위 니드 아워 <b>짐</b> 클로즈 앤 스니커즈", words:"gym 체육관 · clothes 옷 · sneakers 운동화"},
+        {s:"A", en:"Do we play outside or in the gym?", ko:"밖에서 해, 체육관에서 해?", pron:"두 위 플레이 <b>아웃사이드</b> 오어 인 더 짐?", words:"play 운동하다, 놀다 · outside 밖에서 · or 또는"},
+        {s:"B", en:"In the gym, because it's raining.", ko:"비 와서 체육관에서 해.", pron:"인 더 짐, 비코즈 잇츠 <b>레이닝</b>", words:"because ~때문에 · raining 비가 오는"}
+      ]},
+    { cat:"공부", situation:"방과 후 함께 공부하자고 제안해요.", title:"Study Together", grammar:"Do you want to ~? — 상대 희망을 묻는 제안. first / then 으로 순서를 말해요.",
+      lines:[
+        {s:"A", en:"Do you want to study together after school?", ko:"방과 후에 같이 공부할래?", pron:"두 유 원트 투 스터디 투게더 <b>애프터</b> 스쿨?", words:"want to ~하고 싶다 · study 공부하다 · after school 방과 후"},
+        {s:"B", en:"Sure. What subject should we study?", ko:"좋아. 무슨 과목을 공부할까?", pron:"슈어. 왓 <b>서브젝트</b> 슈드 위 스터디?", words:"subject 과목 · should ~할까, ~해야 한다"},
+        {s:"A", en:"Let's review English first, then math.", ko:"영어 먼저 복습하고, 그다음 수학 하자.", pron:"렛츠 <b>리뷰</b> 잉글리시 퍼스트, 덴 매쓰", words:"review 복습하다 · first 먼저 · then 그다음"},
+        {s:"B", en:"Okay. See you at the library at four.", ko:"좋아. 4시에 도서관에서 보자.", pron:"오케이. 씨 유 앳 더 라이브러리 앳 <b>포</b>", words:"See you ~에서 보자 · four 넷, 4시"}
+      ]},
+    { cat:"학교생활", situation:"교실에서 짝에게 지우개를 빌려요.", title:"Can I Borrow Your Eraser?", grammar:"Can I borrow ~? — 물건 빌리기. I'll ~ 로 앞으로 할 일을 약속해요.",
+      lines:[
+        {s:"A", en:"Excuse me, can I borrow your eraser?", ko:"저기, 지우개 좀 빌릴 수 있을까?", pron:"익스큐즈 미, <b>캐나이</b> 바로우 유어 이레이서?", words:"eraser 지우개 · borrow 빌리다"},
+        {s:"B", en:"Sure, here you go.", ko:"물론이지, 여기 있어.", pron:"슈어, 히어 유 <b>고</b> — here you go는 건넬 때 쓰는 말", words:"here you go 여기 있어 (건네며)"},
+        {s:"A", en:"Thanks. I'll give it back right away.", ko:"고마워. 바로 돌려줄게.", pron:"땡크스. <b>아일</b> 기브 잇 백 라잇 어웨이 — I'll은 '아일'로 한 음절", words:"I'll(=I will) ~할게 · give back 돌려주다 · right away 바로"},
+        {s:"B", en:"No problem. Take your time.", ko:"괜찮아. 천천히 써.", pron:"노 <b>프라블럼</b>. 테이크 유어 타임", words:"No problem 괜찮아 · Take your time 천천히 해"}
+      ]}
+  ],
+  h1: [
+    { cat:"진로", situation:"진로 상담 시간, 선생님께 꿈에 대해 이야기해요.", title:"Talking About My Dream", grammar:"현재완료(Have you thought ~? / I've always been ~)와 관계대명사 who.",
+      lines:[
+        {s:"A", who:"선생님", en:"Have you thought about what you want to do in the future?", ko:"미래에 하고 싶은 일을 생각해 본 적 있니?", pron:"<b>해뷰</b> 쏘럿 어바웃 왓 유 원트 투 두 인 더 퓨처? — Have you는 '해뷰', thought about는 '쏘럿 어바웃'으로 연음", words:"Have you ~? ~해 본 적 있니 (현재완료) · think about ~에 대해 생각하다 · future 미래"},
+        {s:"B", who:"학생", en:"I've always been interested in science, especially biology.", ko:"저는 항상 과학, 특히 생물학에 관심이 있었어요.", pron:"<b>아이브</b> 올웨이즈 빈 인트레스티드 인 사이언스, 이스페셜리 바이올러지", words:"always 항상 · be interested in ~에 관심이 있다 · especially 특히 · biology 생물학"},
+        {s:"A", who:"선생님", en:"That's great. What kind of job are you hoping for?", ko:"좋구나. 어떤 직업을 희망하니?", pron:"댓츠 그레이트. 왓 카인드 오브 잡 아 유 <b>호핑</b> 포?", words:"kind of ~의 종류 · hope for ~을 희망하다"},
+        {s:"B", who:"학생", en:"I hope I can become a researcher who studies the brain.", ko:"뇌를 연구하는 연구원이 되고 싶어요.", pron:"아이 홉 아이 캔 비컴 어 리서처 후 스터디즈 더 <b>브레인</b>", words:"become ~가 되다 · researcher 연구원 · who ~하는 (관계대명사) · brain 뇌"}
+      ]},
+    { cat:"발표", situation:"조별 발표 역할을 나눠요.", title:"Dividing Roles", grammar:"조건문 if — 'If you ~, I'll ~' 로 조건과 결과를 연결해요. 간접화법 said she would ~.",
+      lines:[
+        {s:"A", en:"We need to divide the roles for our group presentation.", ko:"조별 발표 역할을 나눠야 해.", pron:"위 니드 투 디바이드 더 롤즈 포 아워 그룹 <b>프레젠테이션</b>", words:"divide 나누다 · role 역할 · presentation 발표"},
+        {s:"B", en:"I'll prepare the slides if you write the script.", ko:"네가 대본을 쓰면 내가 슬라이드를 준비할게.", pron:"아일 프리페어 더 <b>슬라이즈</b> 이프 유 라이트 더 스크립트 — slides의 d는 약하게", words:"prepare 준비하다 · slide 슬라이드 · script 대본 · if 만약 ~하면"},
+        {s:"A", en:"That works. Who will present the conclusion?", ko:"좋아. 결론은 누가 발표할까?", pron:"댓 <b>웍스</b>. 후 윌 프리젠트 더 컨클루전?", words:"That works 좋아, 그걸로 하자 · present 발표하다 · conclusion 결론"},
+        {s:"B", en:"Minji said she would do it because she practiced a lot.", ko:"민지가 연습을 많이 해서 자기가 하겠다고 했어.", pron:"민지 세드 쉬 우드 두 잇 비코즈 쉬 프랙티스트 어 <b>랏</b>", words:"said ~라고 말했다 · would ~하겠다고 (과거의 미래) · practice 연습하다"}
+      ]},
+    { cat:"동아리", situation:"밴드부 면접에서 자기소개를 해요.", title:"Club Interview", grammar:"현재완료진행 I've been playing ~ for three years 와 관계대명사 which.",
+      lines:[
+        {s:"A", who:"면접관", en:"Please introduce yourself briefly.", ko:"간단히 자기소개를 해 주세요.", pron:"플리즈 인트로듀스 유어셀프 <b>브리플리</b>", words:"introduce 소개하다 · yourself 너 자신 · briefly 간단히"},
+        {s:"B", who:"학생", en:"I'm Jiho, and I've been playing the guitar for three years.", ko:"저는 지호이고, 3년 동안 기타를 쳐 왔어요.", pron:"아임 지호, 앤 아이브 빈 플레이잉 더 기타 포 <b>쓰리</b> 이어즈", words:"I've been ~ing ~해 오고 있다 (현재완료진행) · for ~동안"},
+        {s:"A", who:"면접관", en:"Why do you want to join our band club?", ko:"왜 우리 밴드부에 들어오고 싶나요?", pron:"와이 두 유 원트 투 조인 아워 <b>밴드</b> 클럽?", words:"band 밴드 · join 가입하다"},
+        {s:"B", who:"학생", en:"I want to perform on stage, which has been my dream since middle school.", ko:"무대에서 공연하고 싶어요. 중학교 때부터 제 꿈이었거든요.", pron:"아이 원트 투 퍼폼 온 <b>스테이지</b>, 위치 해즈 빈 마이 드림 신스 미들 스쿨", words:"perform 공연하다 · stage 무대 · which ~하는 (관계대명사) · since ~이래로"}
+      ]},
+    { cat:"수업", situation:"선생님께 보낸 이메일에 대해 친구와 이야기해요. 이메일 문장이 대화에 들어 있어요.", title:"Emailing the Teacher", grammar:"수동태 was given 과 관계절 that — the homework that was given yesterday.",
+      lines:[
+        {s:"A", en:"I sent an email to Mr. Kim last night.", ko:"어젯밤에 김 선생님께 이메일을 보냈어.", pron:"아이 센트 언 이메일 투 미스터 김 라스트 <b>나이트</b>", words:"send 보내다 (sent 과거) · last night 어젯밤"},
+        {s:"B", en:"What did you write in it?", ko:"뭐라고 썼는데?", pron:"왓 <b>디쥬</b> 라이트 인 잇? — did you는 '디쥬'로 연음돼요", words:"write 쓰다 (wrote 과거)"},
+        {s:"A", en:"I wrote, \"Dear Mr. Kim, I have a question about the homework that was given yesterday.\"", ko:"'김 선생님께, 어제 내주신 숙제에 대해 질문이 있습니다'라고 썼어.", pron:"아이 로트, 디어 미스터 김, 아이 해브 어 퀘스천 어바웃 더 홈워크 댓 워즈 <b>기븐</b> 예스터데이", words:"Dear ~께 (편지 인사) · question 질문 · homework 숙제 · was given 주어졌다 (수동태)"},
+        {s:"B", en:"That's polite. I'm sure he'll answer soon.", ko:"정중하네. 곧 답장 주실 거야.", pron:"댓츠 <b>펄라이트</b>. 아임 슈어 힐 앤서 순", words:"polite 정중한 · be sure 확신하다 · answer 답하다 · soon 곧"}
+      ]},
+    { cat:"스터디", situation:"스터디 그룹 모임 일정을 조율해요.", title:"Scheduling Our Study Group", grammar:"so that ~ — 목적을 나타내는 표현. 관계대명사 which 로 도서관을 설명해요.",
+      lines:[
+        {s:"A", en:"We should decide when our study group will meet this week.", ko:"이번 주 스터디 그룹 모임 시간을 정해야 해.", pron:"위 슈드 디사이드 웬 아워 스터디 그룹 윌 밋 디스 <b>윅</b>", words:"decide 정하다 · study group 스터디 그룹"},
+        {s:"B", en:"I'm available on Wednesday, but I have academy classes on Thursday.", ko:"나는 수요일은 되는데, 목요일은 학원 수업이 있어.", pron:"아임 <b>어베일러블</b> 온 웬즈데이, 벗 아이 해브 어캐더미 클래스즈 온 써즈데이", words:"available 시간이 되는 · academy 학원"},
+        {s:"A", en:"How about meeting at the library, which closes at nine?", ko:"9시에 닫는 도서관에서 만나는 건 어때?", pron:"하우 어바웃 미팅 앳 더 라이브러리, 위치 <b>클로지즈</b> 앳 나인?", words:"close 닫다 · which ~하는 (관계대명사)"},
+        {s:"B", en:"That sounds perfect. Let's start at six so that we can finish early.", ko:"완벽해. 일찍 끝낼 수 있게 6시에 시작하자.", pron:"댓 사운즈 <b>퍼펙트</b>. 렛츠 스타트 앳 식스 소 댓 위 캔 피니시 얼리", words:"perfect 완벽한 · so that ~할 수 있게 · finish 끝내다 · early 일찍"}
+      ]},
+    { cat:"도서관", situation:"도서관에서 보고서 자료를 찾아요.", title:"Finding Sources", grammar:"수동태 are located / can be accessed 와 관계절 that I can use ~.",
+      lines:[
+        {s:"A", en:"Excuse me, I'm looking for materials that I can use for my history report.", ko:"저기요, 역사 보고서에 쓸 자료를 찾고 있어요.", pron:"익스큐즈 미, 아임 루킹 포 <b>머티리얼즈</b> 댓 아이 캔 유즈 포 마이 히스토리 리포트", words:"look for ~을 찾다 · material 자료 · report 보고서 · history 역사"},
+        {s:"B", who:"사서", en:"The books you need are located on the third floor.", ko:"필요한 책들은 3층에 있습니다.", pron:"더 북스 유 니드 아 <b>로케이티드</b> 온 더 써드 플로어", words:"be located ~에 위치하다 (수동태) · third 세 번째의"},
+        {s:"A", en:"Can I also use the online database that the school provides?", ko:"학교에서 제공하는 온라인 데이터베이스도 쓸 수 있나요?", pron:"캐나이 올소 유즈 디 온라인 <b>데이터베이스</b> 댓 더 스쿨 프로바이즈?", words:"also ~도 · database 데이터베이스 · provide 제공하다"},
+        {s:"B", who:"사서", en:"Of course. It can be accessed with your student account.", ko:"물론이죠. 학생 계정으로 접속할 수 있어요.", pron:"오브 코스. 잇 캔 비 <b>액세스트</b> 위드 유어 스튜던트 어카운트", words:"can be accessed 접속될 수 있다 (수동태) · account 계정"}
+      ]},
+    { cat:"진학", situation:"진학 설명회 신청을 문의해요.", title:"College Fair Sign-Up", grammar:"수동태 will be held — 행사가 '열리다'. in advance 는 '미리'라는 뜻이에요.",
+      lines:[
+        {s:"A", en:"I'd like to sign up for the college information session.", ko:"대학 진학 설명회에 신청하고 싶어요.", pron:"아이드 라이크 투 <b>사인 업</b> 포 더 칼리지 인포메이션 세션", words:"sign up 신청하다 · college 대학 · information 정보 · session 행사, 설명회"},
+        {s:"B", en:"The session will be held in the auditorium next Friday.", ko:"설명회는 다음 주 금요일에 강당에서 열립니다.", pron:"더 세션 윌 비 <b>헬드</b> 인 디 오디토리엄 넥스트 프라이데이", words:"will be held 열릴 것이다 (수동태) · auditorium 강당"},
+        {s:"A", en:"Do I need to submit anything in advance?", ko:"미리 제출해야 할 게 있나요?", pron:"두 아이 니드 투 <b>서브밋</b> 애니씽 인 어드밴스?", words:"submit 제출하다 · in advance 미리"},
+        {s:"B", en:"Just fill out this form, and you'll be registered.", ko:"이 양식만 작성하시면 등록됩니다.", pron:"저스트 필 아웃 디스 폼, 앤 <b>율</b> 비 레지스터드 — you'll은 '율'로 짧게", words:"fill out 작성하다 · form 양식 · be registered 등록되다 (수동태)"}
+      ]},
+    { cat:"캠페인", situation:"반 환경 캠페인 아이디어를 제안해요.", title:"Eco Campaign Ideas", grammar:"수동태 will be made 와 조건문 If we work together, we can ~.",
+      lines:[
+        {s:"A", en:"Our class is planning an eco campaign that will start next month.", ko:"우리 반은 다음 달에 시작할 환경 캠페인을 계획 중이야.", pron:"아워 클래스 이즈 플래닝 언 <b>에코</b> 캠페인 댓 윌 스타트 넥스트 먼쓰", words:"plan 계획하다 · eco 환경의 · campaign 캠페인"},
+        {s:"B", en:"How about encouraging students to bring their own tumblers?", ko:"학생들이 각자 텀블러를 가져오도록 독려하는 건 어때?", pron:"하우 어바웃 <b>인커리징</b> 스튜던츠 투 브링 데어 온 텀블러즈?", words:"encourage 독려하다 · own 자기 자신의 · tumbler 텀블러"},
+        {s:"A", en:"That's a great idea. The posters will be made by the art club.", ko:"좋은 생각이야. 포스터는 미술부가 만들 거야.", pron:"댓츠 어 그레이트 아이디어. 더 포스터즈 윌 비 <b>메이드</b> 바이 디 아트 클럽", words:"poster 포스터 · will be made 만들어질 것이다 (수동태) · art 미술"},
+        {s:"B", en:"If we work together, we can reduce plastic waste a lot.", ko:"함께 힘을 모으면 플라스틱 쓰레기를 많이 줄일 수 있어.", pron:"이프 위 워크 투게더, 위 캔 <b>리듀스</b> 플래스틱 웨이스트 어 랏", words:"if 만약 ~하면 · reduce 줄이다 · waste 쓰레기"}
+      ]},
+    { cat:"교환학생", situation:"교환학생 프로그램에 대해 문의해요.", title:"Exchange Student Program", grammar:"관계절 that our school offers 와 수동태 is held.",
+      lines:[
+        {s:"A", en:"I'm interested in the exchange program that our school offers.", ko:"우리 학교에서 운영하는 교환학생 프로그램에 관심이 있어요.", pron:"아임 인트레스티드 인 디 <b>익스체인지</b> 프로그램 댓 아워 스쿨 오퍼즈", words:"exchange 교환 · program 프로그램 · offer 제공하다, 운영하다"},
+        {s:"B", en:"It lasts for one semester, and students stay with host families.", ko:"한 학기 동안 진행되고, 학생들은 호스트 가정에서 지냅니다.", pron:"잇 라스츠 포 원 <b>세메스터</b>, 앤 스튜던츠 스테이 위드 호스트 패밀리즈", words:"last 지속되다 · semester 학기 · host family 호스트 가정"},
+        {s:"A", en:"What qualifications do I need to apply?", ko:"지원하려면 어떤 자격이 필요한가요?", pron:"왓 <b>퀄리피케이션즈</b> 두 아이 니드 투 어플라이?", words:"qualification 자격 · apply 지원하다"},
+        {s:"B", en:"You need good grades and an English interview, which is held in March.", ko:"좋은 성적과 3월에 열리는 영어 인터뷰가 필요합니다.", pron:"유 니드 굿 <b>그레이즈</b> 앤 언 잉글리시 인터뷰, 위치 이즈 헬드 인 마치", words:"grade 성적 · interview 인터뷰, 면접 · is held 열린다 (수동태) · March 3월"}
+      ]},
+    { cat:"공부", situation:"친구와 기말고사 공부 계획을 세워요.", title:"Making a Study Plan", grammar:"현재완료 I've already finished ~ 와 현재완료 수동 haven't been covered, 조건문 If ~, we'll ~.",
+      lines:[
+        {s:"A", en:"The final exams are coming, so we need a study plan.", ko:"기말고사가 다가오고 있으니 공부 계획이 필요해.", pron:"더 파이널 <b>이그잼즈</b> 아 커밍, 소 위 니드 어 스터디 플랜", words:"final exam 기말고사 · be coming 다가오다 · plan 계획"},
+        {s:"B", en:"I've already finished reviewing the chapters that the teacher emphasized.", ko:"선생님이 강조하신 단원들은 이미 복습을 끝냈어.", pron:"아이브 <b>올레디</b> 피니시트 리뷰잉 더 챕터즈 댓 더 티처 엠퍼사이즈드", words:"already 이미 · chapter 단원 · emphasize 강조하다"},
+        {s:"A", en:"Then let's focus on the parts that haven't been covered yet.", ko:"그럼 아직 다루지 않은 부분에 집중하자.", pron:"덴 렛츠 <b>포커스</b> 온 더 파츠 댓 해븐트 빈 커버드 옛", words:"focus on ~에 집중하다 · part 부분 · haven't been covered 다뤄지지 않았다 (현재완료 수동)"},
+        {s:"B", en:"Agreed. If we study two hours a day, we'll be ready in time.", ko:"동의해. 하루에 2시간씩 공부하면 제때 준비될 거야.", pron:"<b>어그리드</b>. 이프 위 스터디 투 아워즈 어 데이, 윌 비 레디 인 타임", words:"agreed 동의해 · a day 하루에 · be ready 준비되다 · in time 제때"}
+      ]}
+  ]
+}
+];
+
+/* 누적 단어 — 상황극에 실제로 나온 단어만 모았습니다 */
+var WORDS = {
+  m1: { target: 800, targetLabel: "중1 교과 핵심 어휘 800개", list: [
+    ["name","이름","네임"],["class","반 · 수업","클래스"],["next","다음","넥스트"],["floor","층","플로어"],["library","도서관","라이브러리"],
+    ["join","가입하다","조인"],["meet","만나다 · 모이다","밋"],["bring","가져오다","브링"],["sneakers","운동화","스니커즈"],["lunch","점심","런치"],
+    ["delicious","맛있는","딜리셔스"],["dessert","디저트","디저트"],["brave","용감한","브레이브"],["afraid","두려운","어프레이드"],["borrow","빌리다","바로우"],
+    ["keep","가지고 있다","킵"],["week","주","윅"],["free","한가한","프리"],["together","함께","투게더"],["subject","과목","서브젝트"],
+    ["review","복습하다","리뷰"],["gym","체육관","짐"],["outside","밖에서","아웃사이드"],["because","~때문에","비코즈"],["eraser","지우개","이레이서"],
+    ["give back","돌려주다","기브 백"],["soccer","축구","사커"],["noodle","국수","누들"],["twelve","열둘 · 12시","트웰브"],["Thursday","목요일","써즈데이"]
+  ]},
+  h1: { target: 1500, targetLabel: "고1 공통영어 핵심 어휘 1,500개", list: [
+    ["future","미래","퓨처"],["researcher","연구원","리서처"],["brain","뇌","브레인"],["especially","특히","이스페셜리"],["presentation","발표","프레젠테이션"],
+    ["conclusion","결론","컨클루전"],["divide","나누다","디바이드"],["script","대본","스크립트"],["introduce","소개하다","인트로듀스"],["perform","공연하다","퍼폼"],
+    ["stage","무대","스테이지"],["polite","정중한","펄라이트"],["available","시간이 되는","어베일러블"],["so that","~할 수 있게","소 댓"],["database","데이터베이스","데이터베이스"],
+    ["provide","제공하다","프로바이드"],["access","접속하다","액세스"],["submit","제출하다","서브밋"],["in advance","미리","인 어드밴스"],["auditorium","강당","오디토리엄"],
+    ["register","등록하다","레지스터"],["encourage","독려하다","인커리지"],["reduce","줄이다","리듀스"],["waste","쓰레기","웨이스트"],["exchange","교환","익스체인지"],
+    ["semester","학기","세메스터"],["qualification","자격","퀄리피케이션"],["grade","성적","그레이드"],["emphasize","강조하다","엠퍼사이즈"],["chapter","단원","챕터"]
+  ]}
+};
+
+/* 발음 규칙 카드 */
+var PRON_RULES = [
+  { t:"1. 문장 강세 — 내용어는 세게, 기능어는 약하게", b:"영어는 모든 단어를 똑같이 읽지 않아요. 명사·동사·형용사 같은 내용어는 세게, be동사·관사·전치사 같은 기능어는 약하게 흘려 읽어요.", ex:"예) I <b>WANT</b> to <b>STUDY</b> with <b>YOU</b>. → 아이 <b>원트</b> 터 스터디 위드 유 (to는 '터'로 약하게)" },
+  { t:"2. 연음 — 자음 + 모음은 붙여 읽기", b:"앞 단어가 자음으로 끝나고 다음 단어가 모음으로 시작하면 소리가 이어져요. 상황극 발음 표기는 이 연음을 반영했어요.", ex:"예) meet you → 미츄 · Can I → 캐나이 · Could you → 쿠쥬 · did you → 디쥬" },
+  { t:"3. 약화 — to / and / of / a 는 짧게", b:"문장 중간에서 to는 '터', and는 '언', of는 '어', a는 '어'로 약해져요. 이 약화를 알아야 원어민 말이 들려요.", ex:"예) a lot of → 어 랏 어브 · bread and butter → 브레드 언 버터" },
+  { t:"4. 단어 강세 — 첫 음절에 힘이 실리는 단어가 많아요", b:"2음절 명사·형용사는 대개 첫 음절이 강해요. 강세 위치가 틀리면 다른 단어처럼 들릴 수 있어요.", ex:"예) <b>LI</b>brary 라이브러리 · <b>STU</b>dent 스튜던트 · im<b>POR</b>tant 임포턴트 (형용사 예외도 있어요)" },
+  { t:"5. 억양 — Yes/No 질문은 올려, Wh- 질문은 내려", b:"대답이 Yes/No인 질문은 끝을 올리고, What/Where/Why로 시작하는 질문은 끝을 내리는 게 자연스러워요.", ex:"예) Are you free? ↗ · What's your name? ↘" },
+  { t:"6. 리듬 — 강세 사이 간격이 일정해요", b:"영어는 강세와 강세 사이 시간이 비슷하게 유지돼요. 약한 단어들은 그 사이에 빠르게 몰아 읽어요.", ex:"예) I <b>HOPE</b> I can be<b>COME</b> a re<b>SEARCH</b>er. → 강세 셋을 박자처럼 세며 읽어 보세요" },
+  { t:"7. 어려운 소리 — th · r/l · f · v", b:"th는 혀끝을 앞니에 살짝 대고 바람을 내보내요. r은 혀를 말고, l은 혀끝을 윗잇몸에 붙여요. f는 윗니를 아랫입술에, v는 거기에 목소리를 더해요.", ex:"예) three 쓰리 (th) · library 라이브러리 (r과 l 구분) · very 베리 (v)" },
+  { t:"8. 끊어 읽기 — 의미 단위로 나누기 (고1)", b:"긴 문장은 관계절·접속사 앞에서 의미 단위(chunk)로 끊어 읽으면 뜻도 리듬도 살아나요.", ex:"예) The books / you need / are located / on the third floor. → 더 북스 / 유 니드 / 아 로케이티드 / 온 더 써드 플로어" }
+];
+
+var EBS_NOTICE = {
+  m1: "이 탭은 <a href=\"https://mid.ebs.co.kr\" target=\"_blank\" rel=\"noopener\">EBS 중학(mid.ebs.co.kr)</a> 영어 강의 · <a href=\"https://www.ebse.co.kr\" target=\"_blank\" rel=\"noopener\">EBSe</a> 펀리딩 중학 레벨과 함께 공부하세요.",
+  h1: "이 탭은 <a href=\"https://www.ebsi.co.kr\" target=\"_blank\" rel=\"noopener\">EBSi(ebsi.co.kr)</a> 공통영어 강의 · <a href=\"https://www.ebse.co.kr\" target=\"_blank\" rel=\"noopener\">EBSe</a> 펀리딩 고등 레벨과 함께 공부하세요."
+};
+</script>
+<script>
+/* ================= 앱 로직 ================= */
+var state = {
+  tab: "m1",
+  weekIdx: 0,          /* 0 = 가장 최근 주 */
+  date: null,          /* 선택된 날짜 (없으면 그 주의 최신 날짜) */
+  cat: "",
+  query: "",
+  review: false,
+  done: {},            /* 복습 완료 (이번 세션만 유지) */
+  revealed: {}         /* 복습 모드에서 펼쳐 본 카드 */
+};
+var quiz = { level:"m1", mode:"en", current:null, score:0, total:0, tried:false };
+
+function allDates(){ return BATCHES.map(function(b){return b.date;}).sort().reverse(); }
+function batchOf(d){ for (var i=0;i<BATCHES.length;i++) if (BATCHES[i].date===d) return BATCHES[i]; return null; }
+function mondayOf(dstr){
+  var d = new Date(dstr+"T00:00:00"); var day = (d.getDay()+6)%7; d.setDate(d.getDate()-day); return d;
+}
+function fmtDate(d){ return (d.getMonth()+1)+"월 "+d.getDate()+"일"; }
+function weeks(){
+  var map = {}, order = [];
+  allDates().forEach(function(ds){
+    var m = mondayOf(ds); var key = m.toISOString().slice(0,10);
+    if (!map[key]) { map[key] = { monday:m, dates:[] }; order.push(key); }
+    map[key].dates.push(ds);
+  });
+  return order.map(function(k){ return map[k]; });
+}
+function totalCount(lv){ var n=0; BATCHES.forEach(function(b){ n += (b[lv]||[]).length; }); return n; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+/* ---------- 렌더: 헤더 카운트 ---------- */
+function renderCounts(){
+  document.getElementById("countM1").textContent = totalCount("m1")+"개";
+  document.getElementById("countH1").textContent = totalCount("h1")+"개";
+  document.getElementById("countW").textContent = (WORDS.m1.list.length + WORDS.h1.list.length)+"개";
+}
+
+/* ---------- 렌더: 주/날짜 네비 ---------- */
+function renderWeekNav(){
+  var ws = weeks();
+  if (state.weekIdx > ws.length-1) state.weekIdx = ws.length-1;
+  var w = ws[state.weekIdx];
+  var sun = new Date(w.monday); sun.setDate(sun.getDate()+6);
+  document.getElementById("weekLabel").textContent = fmtDate(w.monday)+" ~ "+fmtDate(sun)+" 주";
+  document.getElementById("prevWeek").disabled = state.weekIdx >= ws.length-1;
+  document.getElementById("nextWeek").disabled = state.weekIdx <= 0;
+  var chips = "";
+  ws.forEach(function(ww,i){
+    chips += "<button type=\"button\" class=\"wchip"+(i===state.weekIdx?" on":"")+"\" data-week=\""+i+"\">"+fmtDate(ww.monday)+" 주</button>";
+  });
+  document.getElementById("weekChips").innerHTML = chips;
+  if (!state.date || w.dates.indexOf(state.date) < 0) state.date = w.dates[0];
+  var dc = "";
+  w.dates.forEach(function(ds){
+    var b = batchOf(ds);
+    dc += "<button type=\"button\" class=\"dchip"+(state.tab==="h1"?" h1":"")+(ds===state.date?" on":"")+"\" data-date=\""+ds+"\">"+(b?b.label:ds)+"</button>";
+  });
+  document.getElementById("dateChips").innerHTML = dc;
+  /* 카테고리 옵션 */
+  var cats = {};
+  BATCHES.forEach(function(b){ (b[state.tab]||[]).forEach(function(r){ cats[r.cat]=1; }); });
+  var sel = document.getElementById("catFilter");
+  var cur = sel.value;
+  sel.innerHTML = "<option value=\"\">전체 카테고리</option>" + Object.keys(cats).sort().map(function(c){ return "<option value=\""+c+"\">"+c+"</option>"; }).join("");
+  sel.value = cats[cur] ? cur : ""; state.cat = sel.value;
+}
+
+/* ---------- 렌더: 상황극 목록 ---------- */
+function matches(r){
+  if (state.cat && r.cat !== state.cat) return false;
+  if (!state.query) return true;
+  var q = state.query.toLowerCase();
+  var hay = (r.title+" "+r.situation+" "+r.cat+" "+r.lines.map(function(l){return l.en+" "+l.ko;}).join(" ")).toLowerCase();
+  return hay.indexOf(q) >= 0;
+}
+function renderDays(){
+  var lv = state.tab;
+  document.getElementById("ebsBox").className = "ebs" + (lv==="h1" ? " h1" : "");
+  document.getElementById("ebsBox").innerHTML = EBS_NOTICE[lv];
+  renderWeekNav();
+  var b = batchOf(state.date);
+  var list = ((b && b[lv]) || []).filter(matches);
+  var html = "";
+  if (b) {
+    html += "<div class=\"dayhead\"><h2>"+b.label+"</h2><span>"+(lv==="m1"?"중1":"고1")+" 상황극 "+((b[lv]||[]).length)+"개 중 "+list.length+"개 표시</span></div>";
+  }
+  if (!list.length) {
+    html += "<div class=\"empty\">조건에 맞는 상황극이 없어요. 검색어나 카테고리를 바꿔 보세요.</div>";
+  }
+  list.forEach(function(r, ri){
+    var key = state.date+"|"+lv+"|"+ri+"|"+r.title;
+    var isDone = !!state.done[key];
+    var revealed = !state.review || !!state.revealed[key];
+    html += "<article class=\"card"+(isDone?" done":"")+"\">";
+    html += "<p class=\"situation\">상황: "+esc(r.situation)+"</p>";
+    html += "<h3>"+esc(r.title)+"</h3><span class=\"cat\">"+esc(r.cat)+"</span>";
+    r.lines.forEach(function(l){
+      var spk = l.who ? l.who : (l.s==="A" ? "A" : "B");
+      html += "<div class=\"line\"><span class=\"speaker"+(l.s==="B"?" b":"")+"\">"+esc(spk)+"</span>";
+      html += "<span class=\"num\">1</span><span class=\"en\">"+esc(l.en)+"</span>";
+      html += "<button type=\"button\" class=\"listen\" data-say=\""+esc(l.en.replace(/"/g,"&quot;"))+"\" aria-label=\"듣기\">🔊</button>";
+      if (revealed) {
+        html += "<p class=\"ko hideable\"><span class=\"num\">2</span>"+esc(l.ko)+"</p>";
+        html += "<p class=\"pron hideable\"><span class=\"num\">3</span>"+l.pron+"</p>";
+        html += "<p class=\"words hideable\"><span class=\"num\">4</span>"+esc(l.words)+"</p>";
+        if (l.uk) html += "<p class=\"uknote hideable\">참고 (영국식): "+esc(l.uk)+"</p>";
+      } else {
+        html += "<p class=\"ko\" style=\"color:var(--ink2)\">복습 모드 — 뜻·발음·단어 풀이가 가려져 있어요.</p>";
+      }
+      html += "</div>";
+    });
+    html += "<p class=\"grammar\"><b>핵심 문법</b> — "+esc(r.grammar)+"</p>";
+    html += "<div class=\"cardfoot\">";
+    if (state.review && !revealed) html += "<button type=\"button\" class=\"donebtn\" data-reveal=\""+esc(key)+"\" style=\"margin-right:8px\">풀이 보기</button>";
+    html += "<button type=\"button\" class=\"donebtn"+(isDone?" on":"")+"\" data-done=\""+esc(key)+"\">"+(isDone?"✓ 복습 완료":"복습 완료로 표시")+"</button>";
+    html += "</div></article>";
+  });
+  document.getElementById("dayList").innerHTML = html;
+}
+
+/* ---------- 렌더: 단어 ---------- */
+function renderWords(){
+  var html = "";
+  [["m1","중1 단어"],["h1","고1 단어"]].forEach(function(pair){
+    var lv = pair[0], w = WORDS[lv];
+    var pct = Math.round(w.list.length / w.target * 1000) / 10;
+    html += "<div class=\"cov\"><b>"+pair[1]+"</b> — 지금까지 <b>"+w.list.length+"개</b>를 만났어요. "+esc(w.targetLabel)+" 기준 커버리지 <b>"+pct+"%</b>";
+    html += "<div class=\"covbar\"><div class=\"covfill"+(lv==="h1"?" h1":"")+"\" style=\"width:"+Math.max(pct,1.5)+"%\"></div></div></div>";
+    html += "<div class=\"wordgrid\">";
+    w.list.forEach(function(it){
+      html += "<div class=\"witem\"><div class=\"w\">"+esc(it[0])+"</div><div class=\"m\">"+esc(it[1])+"</div><div class=\"p\">"+esc(it[2])+"</div></div>";
+    });
+    html += "</div>";
+  });
+  document.getElementById("wordSections").innerHTML = html;
+}
+
+/* ---------- 렌더: 발음 ---------- */
+function renderPron(){
+  document.getElementById("pronList").innerHTML = PRON_RULES.map(function(r){
+    return "<div class=\"proncard\"><h3>"+esc(r.t)+"</h3><p>"+esc(r.b)+"</p><p class=\"ex\">"+r.ex+"</p></div>";
+  }).join("");
+}
+
+/* ---------- TTS ---------- */
+function speak(text){
+  try {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = 0.92;
+    var vs = speechSynthesis.getVoices();
+    for (var i=0;i<vs.length;i++) if (vs[i].lang === "en-US") { u.voice = vs[i]; break; }
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch(e) {}
+}
+
+/* ---------- 퀴즈 ---------- */
+function quizPool(){
+  var pool = [];
+  BATCHES.forEach(function(b){ (b[quiz.level]||[]).forEach(function(r){ r.lines.forEach(function(l){ pool.push({sit:r.situation+" — "+r.title, en:l.en, ko:l.ko}); }); }); });
+  return pool;
+}
+function newQuestion(){
+  var pool = quizPool();
+  quiz.current = pool[Math.floor(Math.random()*pool.length)];
+  quiz.tried = false;
+  document.getElementById("qSit").textContent = quiz.current.sit;
+  document.getElementById("qPrompt").textContent = quiz.mode==="en" ? quiz.current.ko : quiz.current.en;
+  document.getElementById("qInput").value = "";
+  document.getElementById("qFeedback").textContent = "";
+  document.getElementById("qFeedback").className = "qfeedback";
+  document.getElementById("qAnswer").textContent = "";
+  updateScore();
+  document.getElementById("qInput").focus();
+}
+function norm(s){ return String(s).toLowerCase().replace(/[.,!?;:"“”'’]/g,"").replace(/\s+/g," ").trim(); }
+function updateScore(){
+  document.getElementById("qScore").textContent = quiz.total ? ("점수: "+quiz.score+" / "+quiz.total+" 문제") : "채점하기를 누르면 점수가 쌓여요. (이 기기에서만, 이번 접속 동안)";
+}
+function checkQuiz(){
+  if (!quiz.current) return;
+  var ans = document.getElementById("qInput").value;
+  var target = quiz.mode==="en" ? quiz.current.en : quiz.current.ko;
+  var fb = document.getElementById("qFeedback");
+  var ok;
+  if (quiz.mode==="en") ok = norm(ans) === norm(target);
+  else ok = norm(ans).replace(/ /g,"") === norm(target).replace(/ /g,"") || norm(target).indexOf(norm(ans)) >= 0 && norm(ans).length >= 4;
+  if (!quiz.tried) { quiz.total++; if (ok) quiz.score++; quiz.tried = true; }
+  fb.textContent = ok ? "정답이에요! 잘했어요." : "아쉬워요. 힌트를 보고 다시 시도해 보세요.";
+  fb.className = "qfeedback " + (ok ? "ok" : "no");
+  if (ok) document.getElementById("qAnswer").textContent = quiz.mode==="en" ? ("뜻: "+quiz.current.ko) : ("영어: "+quiz.current.en);
+  updateScore();
+}
+
+/* ---------- 뷰 전환 ---------- */
+function showTab(tab){
+  state.tab = tab;
+  var tabs = document.querySelectorAll(".tab");
+  tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-tab")===tab ? "true" : "false"); });
+  document.getElementById("view-level").classList.toggle("hidden", !(tab==="m1"||tab==="h1"));
+  document.getElementById("view-words").classList.toggle("hidden", tab!=="words");
+  document.getElementById("view-pron").classList.toggle("hidden", tab!=="pron");
+  document.getElementById("view-quiz").classList.toggle("hidden", tab!=="quiz");
+  if (tab==="m1"||tab==="h1") renderDays();
+  if (tab==="words") renderWords();
+  if (tab==="pron") renderPron();
+  if (tab==="quiz" && !quiz.current) newQuestion();
+}
+
+/* ---------- 이벤트 ---------- */
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab")); });
+});
+document.getElementById("prevWeek").addEventListener("click", function(){ state.weekIdx++; state.date=null; renderDays(); });
+document.getElementById("nextWeek").addEventListener("click", function(){ if (state.weekIdx>0) state.weekIdx--; state.date=null; renderDays(); });
+document.getElementById("weekChips").addEventListener("click", function(e){
+  var b = e.target.closest("[data-week]"); if (!b) return;
+  state.weekIdx = parseInt(b.getAttribute("data-week"),10); state.date = null; renderDays();
+});
+document.getElementById("dateChips").addEventListener("click", function(e){
+  var b = e.target.closest("[data-date]"); if (!b) return;
+  state.date = b.getAttribute("data-date"); renderDays();
+});
+document.getElementById("searchBox").addEventListener("input", function(e){ state.query = e.target.value.trim(); renderDays(); });
+document.getElementById("catFilter").addEventListener("change", function(e){ state.cat = e.target.value; renderDays(); });
+document.getElementById("reviewToggle").addEventListener("click", function(){
+  state.review = !state.review;
+  this.textContent = "복습 모드: " + (state.review ? "켜짐" : "끄기");
+  this.classList.toggle("on", state.review);
+  document.body.classList.toggle("review-on", false);
+  renderDays();
+});
+document.getElementById("dayList").addEventListener("click", function(e){
+  var say = e.target.closest("[data-say]");
+  if (say) { speak(say.getAttribute("data-say")); return; }
+  var dn = e.target.closest("[data-done]");
+  if (dn) { var k = dn.getAttribute("data-done"); state.done[k] = !state.done[k]; renderDays(); return; }
+  var rv = e.target.closest("[data-reveal]");
+  if (rv) { state.revealed[rv.getAttribute("data-reveal")] = true; renderDays(); return; }
+});
+/* 스와이프로 주 이동 */
+var touchX = null;
+var wn = document.getElementById("weekNav");
+wn.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+wn.addEventListener("touchend", function(e){
+  if (touchX === null) return;
+  var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) < 48) return;
+  if (dx < 0 && state.weekIdx > 0) { state.weekIdx--; state.date=null; renderDays(); }
+  if (dx > 0 && state.weekIdx < weeks().length-1) { state.weekIdx++; state.date=null; renderDays(); }
+}, {passive:true});
+
+/* 퀴즈 이벤트 */
+document.getElementById("quizLevelSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-lv]"); if (!b) return;
+  this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); });
+  quiz.level = b.getAttribute("data-lv"); newQuestion();
+});
+document.getElementById("quizModeSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-mode]"); if (!b) return;
+  this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); });
+  quiz.mode = b.getAttribute("data-mode"); newQuestion();
+});
+document.getElementById("qCheck").addEventListener("click", checkQuiz);
+document.getElementById("qInput").addEventListener("keydown", function(e){ if (e.key === "Enter") checkQuiz(); });
+document.getElementById("qNext").addEventListener("click", newQuestion);
+document.getElementById("qRetry").addEventListener("click", function(){
+  document.getElementById("qInput").value = "";
+  document.getElementById("qFeedback").textContent = "";
+  document.getElementById("qAnswer").textContent = "";
+  document.getElementById("qInput").focus();
+});
+document.getElementById("qHint").addEventListener("click", function(){
+  if (!quiz.current) return;
+  var target = quiz.mode==="en" ? quiz.current.en : quiz.current.ko;
+  var words = target.split(" ");
+  var hint = words.slice(0, Math.min(2, words.length)).join(" ") + " … (총 "+target.length+"자)";
+  document.getElementById("qAnswer").textContent = "힌트: " + hint;
+});
+document.getElementById("qShow").addEventListener("click", function(){
+  if (!quiz.current) return;
+  document.getElementById("qAnswer").textContent = "정답: " + (quiz.mode==="en" ? quiz.current.en : quiz.current.ko);
+});
+
+/* ---------- 시작 ---------- */
+renderCounts();
+showTab("m1");
+if (window.speechSynthesis) speechSynthesis.getVoices();
+</script>
+</body>
+</html>
