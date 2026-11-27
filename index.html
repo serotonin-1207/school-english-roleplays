@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>중1·고1 영어 상황극</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,18 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --bg:#f2f5f3; --card:#ffffff; --ink:#17252e; --ink2:#4a5a63; --line:#dde4e0;
-  --teal:#0f766e; --teal-soft:#e2f2ef; --coral:#d9501e; --coral-soft:#fdeee7;
-  --amber:#9a6a00; --amber-soft:#fdf3d7; --chip:#e8edea;
-  --shadow:0 1px 3px rgba(23,37,46,.08);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0f161b; --card:#1a262e; --ink:#e9f0ed; --ink2:#a9bab2; --line:#2c3c44;
-    --teal:#2dd4bf; --teal-soft:#123b36; --coral:#ff8a5c; --coral-soft:#40241a;
-    --amber:#f5c04e; --amber-soft:#3a2f10; --chip:#24343c;
-    --shadow:0 1px 3px rgba(0,0,0,.4);
-  }
+  color-scheme: light;
+  --bg:#eef7ff; --card:#ffffff; --ink:#1e293b; --ink2:#475569; --line:#bae6fd;
+  --teal:#0284c7; --teal-soft:#e0f2fe; --coral:#ea580c; --coral-soft:#ffedd5;
+  --amber:#92400e; --amber-soft:#fef9c3; --chip:#e0f2fe;
+  --mint:#047857; --mint-soft:#d1fae5; --mint-line:#6ee7b7;
+  --yellow-soft:#fef9c3; --yellow-line:#fde68a;
+  --shadow:0 2px 10px rgba(2,132,199,.10);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -34,7 +29,7 @@ a{color:var(--teal)}
 
 /* header */
 header{padding:22px 0 6px}
-header h1{font-family:"Noto Serif KR",serif;font-size:1.65rem;font-weight:900;margin:0 0 4px;letter-spacing:-.01em}
+header h1{font-family:"Noto Serif KR",serif;font-size:1.65rem;font-weight:900;margin:0 0 4px;letter-spacing:-.01em;color:#0c4a6e}
 header .sub{color:var(--ink2);font-size:.92rem;margin:0 0 12px}
 .counts{display:flex;gap:8px;flex-wrap:wrap}
 .count-pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.86rem;font-weight:700;box-shadow:var(--shadow)}
@@ -48,10 +43,20 @@ header .sub{color:var(--ink2);font-size:.92rem;margin:0 0 12px}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--teal)}
 .tab.h1tab[aria-selected="true"]{border-bottom-color:var(--coral)}
 
-/* EBS notice */
-.ebs{margin:16px 0 4px;background:var(--teal-soft);border-radius:10px;padding:10px 14px;font-size:.88rem}
-.ebs.h1{background:var(--coral-soft)}
-.ebs a{font-weight:700}
+/* EBS notice — prominent guide card */
+.ebs{margin:16px 0 4px;background:var(--card);border:2px solid var(--teal);border-radius:14px;padding:16px 18px;font-size:.92rem;box-shadow:var(--shadow)}
+.ebs.h1{border-color:var(--coral)}
+.ebs-title{font-family:"Noto Serif KR",serif;font-size:1.08rem;font-weight:900;margin:0 0 6px;color:var(--teal)}
+.ebs.h1 .ebs-title{color:var(--coral)}
+.ebs-desc{margin:0 0 10px;color:var(--ink)}
+.ebs-links{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.ebs-links a{display:inline-block;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 14px;font-size:.88rem;min-height:2.5rem;line-height:1.6}
+.ebs-links a.alt{background:var(--mint)}
+.ebs.h1 .ebs-links a{background:var(--coral)}
+.ebs.h1 .ebs-links a.alt{background:#d97706}
+.ebs-note{margin:0;color:var(--ink2);font-size:.82rem}
+.ebslink{display:inline-block;background:var(--mint-soft);color:#065f46;border:1px solid var(--mint-line);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:700;text-decoration:none;margin:0 0 10px 8px;vertical-align:2px}
+.ebslink.h1{background:var(--yellow-soft);color:#92400e;border-color:var(--yellow-line)}
 
 /* week nav */
 .weeknav{margin:14px 0 6px}
@@ -62,7 +67,7 @@ header .sub{color:var(--ink2);font-size:.92rem;margin:0 0 12px}
 .weekchips{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
 .weekchips::-webkit-scrollbar{display:none}
 .wchip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700;white-space:nowrap;min-height:2.25rem}
-.wchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wchip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .datechips{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 2px;scrollbar-width:none}
 .datechips::-webkit-scrollbar{display:none}
 .dchip{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font-size:.85rem;font-weight:700;white-space:nowrap;min-height:2.5rem}
@@ -82,7 +87,7 @@ body.review-on .hideable{display:none}
 .dayhead{display:flex;align-items:baseline;gap:10px;margin:22px 0 4px}
 .dayhead h2{font-family:"Noto Serif KR",serif;font-size:1.2rem;margin:0}
 .dayhead span{color:var(--ink2);font-size:.86rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:14px 0;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:14px 0;box-shadow:var(--shadow)}
 .card.done{border-color:var(--teal)}
 .situation{font-size:.88rem;color:var(--ink2);margin:0 0 2px}
 .card h3{font-family:"Noto Serif KR",serif;font-size:1.18rem;margin:0 0 4px}
@@ -92,7 +97,7 @@ body.review-on .hideable{display:none}
 .speaker{display:inline-block;min-width:1.7rem;text-align:center;border-radius:6px;font-weight:900;font-size:.8rem;padding:2px 7px;margin-right:8px;background:var(--teal-soft);color:var(--teal);vertical-align:2px}
 .speaker.b{background:var(--coral-soft);color:var(--coral)}
 .en{font-size:1.06rem;font-weight:700}
-.listen{border:1px solid var(--line);background:var(--card);border-radius:999px;width:2.5rem;height:2.5rem;min-height:2.5rem;font-size:1rem;vertical-align:-9px;margin-left:8px;box-shadow:var(--shadow)}
+.listen{border:1px solid var(--teal);background:var(--teal-soft);border-radius:999px;width:2.5rem;height:2.5rem;min-height:2.5rem;font-size:1rem;vertical-align:-9px;margin-left:8px;box-shadow:var(--shadow)}
 .ko{margin:5px 0 0;color:var(--ink);font-size:.95rem}
 .pron{margin:3px 0 0;color:var(--ink2);font-size:.9rem}
 .pron b{color:var(--teal)}
@@ -138,7 +143,7 @@ section h2.sec{font-family:"Noto Serif KR",serif;font-size:1.25rem;margin:24px 0
 .qanswer{margin:6px 0 0;color:var(--ink2);font-size:.92rem}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;background:var(--card);padding:9px 14px;font-weight:700;font-size:.9rem;color:var(--ink2)}
-.seg button.on{background:var(--ink);color:var(--bg)}
+.seg button.on{background:var(--teal);color:#fff}
 footer{margin-top:40px;color:var(--ink2);font-size:.82rem;text-align:center}
 .hidden{display:none !important}
 </style>
@@ -230,7 +235,7 @@ footer{margin-top:40px;color:var(--ink2);font-size:.82rem;text-align:center}
     </div>
   </section>
 
-  <footer>자료는 학교 교육과정에 맞춰 새로 작성한 오리지널 상황극입니다.</footer>
+  <footer>상황극 본문은 학교 교육과정에 맞춰 새로 작성한 오리지널 대화입니다. 각 카드의 EBS 연계 배지를 눌러 EBS 강의·읽기 자료와 함께 공부하세요.</footer>
 </div>
 
 <script>
@@ -423,8 +428,36 @@ var PRON_RULES = [
 ];
 
 var EBS_NOTICE = {
-  m1: "이 탭은 <a href=\"https://mid.ebs.co.kr\" target=\"_blank\" rel=\"noopener\">EBS 중학(mid.ebs.co.kr)</a> 영어 강의 · <a href=\"https://www.ebse.co.kr\" target=\"_blank\" rel=\"noopener\">EBSe</a> 펀리딩 중학 레벨과 함께 공부하세요.",
-  h1: "이 탭은 <a href=\"https://www.ebsi.co.kr\" target=\"_blank\" rel=\"noopener\">EBSi(ebsi.co.kr)</a> 공통영어 강의 · <a href=\"https://www.ebse.co.kr\" target=\"_blank\" rel=\"noopener\">EBSe</a> 펀리딩 고등 레벨과 함께 공부하세요."
+  m1: "<p class=\"ebs-title\">EBS 자료와 함께 공부해요 — 중1</p><p class=\"ebs-desc\">이 탭의 상황극은 <b>EBS 중학 영어 커리큘럼 순서</b>(자기소개 \u2192 학교생활·시간표 \u2192 동아리·급식 \u2192 도서관·학습)와 맞물려 있어요. EBS 강의로 먼저 배우고, 상황극으로 직접 말해 보며 익히는 흐름입니다.</p><div class=\"ebs-links\"><a href=\"https://mid.ebs.co.kr\" target=\"_blank\" rel=\"noopener\">EBS 중학 영어 강의 \u2192</a><a class=\"alt\" href=\"https://www.ebse.co.kr\" target=\"_blank\" rel=\"noopener\">EBSe 펀리딩 중학 Level 4~6 \u2192</a></div><p class=\"ebs-note\">상황극 본문은 EBS 지문을 복사한 것이 아니라, 같은 주제·문법으로 새로 만든 오리지널 대화예요. 각 상황극의 EBS 연계 배지에서 연결 강의를 바로 열 수 있어요.</p>",
+  h1: "<p class=\"ebs-title\">EBS 자료와 함께 공부해요 — 고1</p><p class=\"ebs-desc\">이 탭의 상황극은 <b>EBSi 공통영어 커리큘럼 순서</b>(진로·발표 \u2192 의사소통·정보 활용 \u2192 진학·사회 참여)와 맞물려 있어요. EBSi 강의로 문법과 독해를 다지고, 상황극으로 말하기·쓰기에 적용해 보세요.</p><div class=\"ebs-links\"><a href=\"https://www.ebsi.co.kr\" target=\"_blank\" rel=\"noopener\">EBSi 공통영어 강의 \u2192</a><a class=\"alt\" href=\"https://www.ebse.co.kr\" target=\"_blank\" rel=\"noopener\">EBSe 펀리딩 고등 Level 7~9 \u2192</a></div><p class=\"ebs-note\">상황극 본문은 EBS 지문을 복사한 것이 아니라, 같은 주제·문법으로 새로 만든 오리지널 대화예요. 각 상황극의 EBS 연계 배지에서 연결 강의를 바로 열 수 있어요.</p>"
+};
+
+/* 상황극별 EBS 연계 — 제목 기준 매핑. 없는 제목은 탭 기본 연계로 표시됩니다. */
+var EBS_MAP = {
+  "Nice to Meet You": { text: "EBS 중학 영어 1 — 자기소개 단원 · EBSe 펀리딩 Level 4", url: "https://mid.ebs.co.kr" },
+  "What's Next?": { text: "EBS 중학 영어 1 — 학교생활·시간표 단원 · EBSe 펀리딩 Level 4", url: "https://mid.ebs.co.kr" },
+  "Joining the Soccer Club": { text: "EBS 중학 영어 1 — 동아리·취미 단원 · EBSe 펀리딩 Level 4", url: "https://mid.ebs.co.kr" },
+  "What's for Lunch?": { text: "EBS 중학 영어 1 — 음식·급식 단원 · EBSe 펀리딩 Level 5", url: "https://www.ebse.co.kr" },
+  "What Does It Mean?": { text: "EBS 중학 영어 1 — 수업 표현 단원 · EBSe 펀리딩 Level 5", url: "https://mid.ebs.co.kr" },
+  "At the Library": { text: "EBS 중학 영어 1 — 도서관·공공장소 단원 · EBSe 펀리딩 Level 5", url: "https://www.ebse.co.kr" },
+  "Lunch Plans": { text: "EBS 중학 영어 1 — 약속·제안 단원 · EBSe 펀리딩 Level 5", url: "https://mid.ebs.co.kr" },
+  "Getting Ready for P.E.": { text: "EBS 중학 영어 1 — 건강·체육 단원 · EBSe 펀리딩 Level 4", url: "https://mid.ebs.co.kr" },
+  "Study Together": { text: "EBS 중학 영어 1 — 학습·공부 단원 · EBSe 펀리딩 Level 6", url: "https://mid.ebs.co.kr" },
+  "Can I Borrow Your Eraser?": { text: "EBS 중학 영어 1 — 부탁·빌리기 단원 · EBSe 펀리딩 Level 4", url: "https://mid.ebs.co.kr" },
+  "Talking About My Dream": { text: "EBSi 공통영어 — 진로·미래 단원 · EBSe 펀리딩 Level 7", url: "https://www.ebsi.co.kr" },
+  "Dividing Roles": { text: "EBSi 공통영어 — 발표·협업 단원 · EBSe 펀리딩 Level 7", url: "https://www.ebsi.co.kr" },
+  "Club Interview": { text: "EBSi 공통영어 — 동아리·면접 단원 · EBSe 펀리딩 Level 8", url: "https://www.ebsi.co.kr" },
+  "Emailing the Teacher": { text: "EBSi 공통영어 — 이메일·의사소통 단원 · EBSe 펀리딩 Level 8", url: "https://www.ebsi.co.kr" },
+  "Scheduling Our Study Group": { text: "EBSi 공통영어 — 일정·계획 단원 · EBSe 펀리딩 Level 7", url: "https://www.ebsi.co.kr" },
+  "Finding Sources": { text: "EBSi 공통영어 — 정보·자료 단원 · EBSe 펀리딩 Level 8", url: "https://www.ebse.co.kr" },
+  "College Fair Sign-Up": { text: "EBSi 공통영어 — 진학·신청 단원 · EBSe 펀리딩 Level 9", url: "https://www.ebsi.co.kr" },
+  "Eco Campaign Ideas": { text: "EBSi 공통영어 — 환경·사회 단원 · EBSe 펀리딩 Level 8", url: "https://www.ebsi.co.kr" },
+  "Exchange Student Program": { text: "EBSi 공통영어 — 국제·교환학생 단원 · EBSe 펀리딩 Level 9", url: "https://www.ebsi.co.kr" },
+  "Making a Study Plan": { text: "EBSi 공통영어 — 학습 전략 단원 · EBSe 펀리딩 Level 7", url: "https://www.ebsi.co.kr" }
+};
+var EBS_DEFAULT = {
+  m1: { text: "EBS 중학 영어 연계 · EBSe 펀리딩 Level 4~6", url: "https://mid.ebs.co.kr" },
+  h1: { text: "EBSi 공통영어 연계 · EBSe 펀리딩 Level 7~9", url: "https://www.ebsi.co.kr" }
 };
 </script>
 <script>
@@ -525,6 +558,8 @@ function renderDays(){
     html += "<article class=\"card"+(isDone?" done":"")+"\">";
     html += "<p class=\"situation\">상황: "+esc(r.situation)+"</p>";
     html += "<h3>"+esc(r.title)+"</h3><span class=\"cat\">"+esc(r.cat)+"</span>";
+    var ebsInfo = (r.ebs ? { text: r.ebs, url: r.ebsUrl || EBS_DEFAULT[lv].url } : (EBS_MAP[r.title] || EBS_DEFAULT[lv]));
+    html += "<a class=\"ebslink"+(lv==="h1"?" h1":"")+"\" href=\""+ebsInfo.url+"\" target=\"_blank\" rel=\"noopener\">EBS 연계 — "+esc(ebsInfo.text)+" \u2197</a>";
     r.lines.forEach(function(l){
       var spk = l.who ? l.who : (l.s==="A" ? "A" : "B");
       html += "<div class=\"line\"><span class=\"speaker"+(l.s==="B"?" b":"")+"\">"+esc(spk)+"</span>";
