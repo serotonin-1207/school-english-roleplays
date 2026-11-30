@@ -247,6 +247,154 @@ footer{margin-top:40px;color:var(--ink2);font-size:.82rem;text-align:center}
    ============================================================ */
 var BATCHES = [
 {
+  date: "2026-11-30",
+  label: "11월 30일 (월)",
+  m1: [
+    { cat:"교통", situation:"등교 버스에서 빈자리를 물어요.", title:"Taking the Bus to School", grammar:"Is this seat taken? — 수동태로 자리를 물어요. Does this bus go to ~? 로 노선을 물어요.",
+      lines:[
+        {s:"A", en:"Excuse me, is this seat taken?", ko:"실례합니다, 이 자리에 누가 앉았나요?", pron:"익스큐즈 미, 이즈 디스 시트 <b>테이큰</b>?", words:"Excuse me 실례합니다 · is this seat taken 이 자리에 누가 앉았나요 · seat 자리"},
+        {s:"B", en:"No, it isn't. You can sit here.", ko:"아니요, 안 앉았어요. 여기 앉으셔도 돼요.", pron:"노, 잇 <b>이즌트</b>. 유 캔 싯 히어", words:"No, it isn't 아니요, 그렇지 않아요 · can sit 앉을 수 있다 · here 여기"},
+        {s:"A", en:"Thank you. Does this bus go to our school?", ko:"고마워요. 이 버스가 우리 학교에 가나요?", pron:"땡큐. 더즈 디스 버스 고 투 아워 <b>스쿨</b>?", words:"Thank you 고마워요 · Does ~ go ~에 가나요 · bus 버스 · our school 우리 학교"},
+        {s:"B", en:"Yes, it does. It stops in front of the school.", ko:"네, 가요. 학교 앞에서 멈춰요.", pron:"예스, 잇 더즈. 잇 스탑스 인 프런트 오브 더 <b>스쿨</b>", words:"Yes, it does 네, 그래요 · stop 멈추다 · in front of ~앞에 · school 학교"}
+      ]},
+    { cat:"일과", situation:"아침 일과에 대해 이야기해요.", title:"My Morning Routine", grammar:"빈도부사 usually / always — 일반동사 앞에 와요. get up — 일어나다.",
+      lines:[
+        {s:"A", en:"What time do you usually get up?", ko:"보통 몇 시에 일어나?", pron:"왓 타임 두 유 유주얼리 겟 <b>업</b>?", words:"What time 몇 시에 · usually 보통 · get up 일어나다"},
+        {s:"B", en:"I usually get up at seven. Then I wash my face and eat breakfast.", ko:"보통 7시에 일어나. 그다음에 세수하고 아침을 먹어.", pron:"아이 <b>유주얼리</b> 겟 업 앳 세븐. 덴 아이 워시 마이 페이스 앤 잇 브렉퍼스트", words:"get up 일어나다 · at seven 7시에 · Then 그다음에 · wash my face 세수하다 · eat breakfast 아침을 먹다"},
+        {s:"A", en:"Do you always eat breakfast at home?", ko:"항상 집에서 아침을 먹어?", pron:"두 유 <b>올웨이즈</b> 잇 브렉퍼스트 앳 홈?", words:"always 항상 · eat 먹다 · breakfast 아침 · at home 집에서"},
+        {s:"B", en:"Yes, I do. My mother always makes breakfast for me.", ko:"응, 그래. 엄마가 항상 아침을 만들어 주셔.", pron:"예스, 아이 두. 마이 마더 <b>올웨이즈</b> 메이크스 브렉퍼스트 포 미", words:"Yes, I do 응, 그래 · mother 어머니 · makes 만들다 · for me 나를 위해"}
+      ]},
+    { cat:"소풍", situation:"소풍 준비물을 정해요.", title:"A School Picnic", grammar:"be going to ~ — '~할 거야'. What should I bring? 로 준비물을 물어요.",
+      lines:[
+        {s:"A", en:"We are going to have a school picnic tomorrow. Are you excited?", ko:"내일 소풍을 가. 신나?", pron:"위 아 고잉 투 해브 어 스쿨 <b>피크닉</b> 투모로우. 아 유 익사이티드?", words:"are going to ~할 거야 · picnic 소풍 · tomorrow 내일 · excited 신나는"},
+        {s:"B", en:"Yes, I am! What should I bring?", ko:"응, 정말 신나! 뭘 가져가야 해?", pron:"예스, 아이 앰! 왓 슈드 아이 <b>브링</b>?", words:"Yes, I am 응, 그래 · What 무엇을 · should ~해야 하다 · bring 가져가다"},
+        {s:"A", en:"Please bring some snacks and a bottle of water.", ko:"간식하고 물 한 병 가져와 줘.", pron:"플리즈 브링 썸 <b>스낵스</b> 앤 어 바틀 오브 워터", words:"Please ~해 주세요 · some snacks 간식들 · bottle of water 물 한 병"},
+        {s:"B", en:"Okay. Let's meet in front of the school at nine.", ko:"알았어. 9시에 학교 앞에서 만나자.", pron:"오케이. 렛츠 밋 인 프런트 오브 더 스쿨 앳 <b>나인</b>", words:"Okay 알았어 · meet 만나다 · in front of ~앞에 · at nine 9시에"}
+      ]},
+    { cat:"계절", situation:"좋아하는 계절에 대해 이야기해요.", title:"My Favorite Season", grammar:"like ~ing — '~하는 것을 좋아하다'. because ~ 로 이유를 말해요.",
+      lines:[
+        {s:"A", en:"What is your favorite season?", ko:"네가 제일 좋아하는 계절이 뭐야?", pron:"왓 이즈 유어 <b>페이버릿</b> 시즌?", words:"What 무엇 · favorite 가장 좋아하는 · season 계절"},
+        {s:"B", en:"I like spring best because the weather is warm and flowers bloom.", ko:"봄을 제일 좋아해. 날씨가 따뜻하고 꽃이 피거든.", pron:"아이 라이크 <b>스프링</b> 베스트 비코즈 더 웨더 이즈 웜 앤 플라워즈 블룸", words:"like 좋아하다 · best 가장 · because ~때문에 · weather 날씨 · warm 따뜻한 · flower 꽃 · bloom 피다"},
+        {s:"A", en:"I like fall. I like reading books on a cool day.", ko:"나는 가을이 좋아. 시원한 날에 책 읽는 걸 좋아해.", pron:"아이 라이크 <b>폴</b>. 아이 라이크 리딩 북스 온 어 쿨 데이", words:"fall 가을 (미국식) · reading books 책 읽기 · cool 시원한 · day 날", uk:"가을을 autumn이라고 해요."},
+        {s:"B", en:"That's nice. Let's go to the park this fall.", ko:"좋네. 이번 가을에 공원에 가자.", pron:"댓츠 나이스. 렛츠 고 투 더 파크 디스 <b>폴</b>", words:"nice 좋은 · Let's go ~가자 · park 공원 · this fall 이번 가을에"}
+      ]},
+    { cat:"텃밭", situation:"학교 텃밭에서 식물을 돌봐요.", title:"The School Garden", grammar:"현재진행형 are growing / am picking — 지금 하고 있는 일을 말해요.",
+      lines:[
+        {s:"A", en:"Look! Our tomatoes are growing well.", ko:"봐! 우리 토마토가 잘 자라고 있어.", pron:"룩! 아워 토메이토즈 아 <b>그로잉</b> 웰", words:"Look 봐 · tomato 토마토 · growing 자라고 있는 · well 잘"},
+        {s:"B", en:"Yes, they are. We are watering them every day.", ko:"응, 그래. 우리는 매일 물을 주고 있어.", pron:"예스, 데이 아. 위 아 <b>워터링</b> 뎀 에브리 데이", words:"Yes, they are 응, 그래 · water 물을 주다 · every day 매일"},
+        {s:"A", en:"What are you doing now?", ko:"지금 뭐 하고 있어?", pron:"왓 아 유 <b>두잉</b> 나우?", words:"What 무엇 · doing 하고 있는 · now 지금"},
+        {s:"B", en:"I am picking some weeds. Please help me.", ko:"잡초를 뽑고 있어. 도와줘.", pron:"아이 앰 <b>피킹</b> 썸 위즈. 플리즈 헬프 미", words:"pick 뽑다 · weed 잡초 · Please help me 도와주세요"}
+      ]},
+    { cat:"감사", situation:"선생님께 감사 카드를 써요.", title:"A Thank-You Note to My Teacher", grammar:"want to + 동사 — '~하고 싶다'. Thank you for ~ing — '~해 줘서 고마워요'.",
+      lines:[
+        {s:"A", en:"I want to write a thank-you note to our English teacher.", ko:"영어 선생님께 감사 카드를 쓰고 싶어.", pron:"아이 원트 투 라이트 어 땡큐 <b>노트</b> 투 아워 잉글리시 티처", words:"want to ~하고 싶다 · write 쓰다 · thank-you note 감사 카드 · teacher 선생님"},
+        {s:"B", en:"That's a great idea. What do you want to say?", ko:"좋은 생각이야. 뭐라고 쓰고 싶어?", pron:"댓츠 어 그레이트 <b>아이디어</b>. 왓 두 유 원트 투 세이?", words:"great idea 좋은 생각 · What 무엇을 · want to say 말하고 싶다"},
+        {s:"A", en:"I want to say, 'Thank you for teaching us English.'", ko:"'영어를 가르쳐 주셔서 감사합니다'라고 쓰고 싶어.", pron:"아이 원트 투 세이, '땡큐 포 <b>티칭</b> 어스 잉글리시'", words:"Thank you for ~ ~해 주셔서 감사합니다 · teach 가르치다 · us 우리를"},
+        {s:"B", en:"Good! Let's make a beautiful card together.", ko:"좋아! 같이 예쁜 카드를 만들자.", pron:"굿! 렛츠 메이크 어 <b>뷰티풀</b> 카드 투게더", words:"Good 좋아 · make 만들다 · beautiful 아름다운 · together 함께"}
+      ]},
+    { cat:"책", situation:"좋아하는 책에 대해 이야기해요.", title:"My Favorite Book", grammar:"It is about ~ — '~에 대한 이야기예요'. Why do you like it? — 이유를 물어요.",
+      lines:[
+        {s:"A", en:"What is your favorite book?", ko:"네가 제일 좋아하는 책이 뭐야?", pron:"왓 이즈 유어 <b>페이버릿</b> 북?", words:"What 무엇 · favorite 가장 좋아하는 · book 책"},
+        {s:"B", en:"My favorite book is 'The Little Prince.' It is about a little prince and a fox.", ko:"제일 좋아하는 책은 '어린 왕자'야. 어린 왕자와 여우에 대한 이야기야.", pron:"마이 페이버릿 북 이즈 '더 리틀 <b>프린스</b>.' 잇 이즈 어바웃 어 리틀 프린스 앤 어 팍스", words:"My favorite book 내가 제일 좋아하는 책 · about ~에 대한 · little 작은 · prince 왕자 · fox 여우"},
+        {s:"A", en:"Why do you like it?", ko:"왜 좋아해?", pron:"와이 두 유 <b>라이크</b> 잇?", words:"Why 왜 · like 좋아하다"},
+        {s:"B", en:"Because it is fun and it teaches me about friendship.", ko:"재미있고 우정에 대해 알려 주거든.", pron:"비코즈 잇 이즈 펀 앤 잇 <b>티치즈</b> 미 어바웃 프렌드십", words:"Because ~때문에 · fun 재미있는 · teach 가르치다, 알려 주다 · friendship 우정"}
+      ]},
+    { cat:"쉬는 시간", situation:"쉬는 시간에 친구와 이야기해요.", title:"Break Time", grammar:"빈도부사 sometimes / often — 일반동사 앞에 와요. do during ~ 로 쉬는 시간에 하는 일을 물어요.",
+      lines:[
+        {s:"A", en:"What do you usually do during break time?", ko:"쉬는 시간에 보통 뭐 해?", pron:"왓 두 유 <b>유주얼리</b> 두 듀링 브레이크 타임?", words:"What 무엇 · usually 보통 · during ~동안 · break time 쉬는 시간"},
+        {s:"B", en:"I usually talk with my friends or read a book.", ko:"보통 친구들이랑 이야기하거나 책을 읽어.", pron:"아이 <b>유주얼리</b> 톡 위드 마이 프렌즈 오어 리드 어 북", words:"talk 이야기하다 · with ~와 함께 · or 또는 · read 읽다"},
+        {s:"A", en:"Do you sometimes play soccer in the playground?", ko:"가끔 운동장에서 축구도 해?", pron:"두 유 <b>썸타임즈</b> 플레이 사커 인 더 플레이그라운드?", words:"sometimes 가끔 · play soccer 축구를 하다 · playground 운동장"},
+        {s:"B", en:"Yes, I do. I often play soccer with my classmates.", ko:"응, 그래. 반 친구들이랑 자주 축구를 해.", pron:"예스, 아이 두. 아이 <b>오픈</b> 플레이 사커 위드 마이 클래스메이츠", words:"often 자주 · classmate 반 친구"}
+      ]},
+    { cat:"가방", situation:"새 가방에 대해 이야기해요.", title:"My New Backpack", grammar:"What color is it? — 색을 물어요. so ~ 로 결과를 말해요.",
+      lines:[
+        {s:"A", en:"Wow! Is that your new backpack?", ko:"와! 그거 네 새 가방이야?", pron:"와우! 이즈 댓 유어 뉴 <b>백팩</b>?", words:"Wow 와 · new 새로운 · backpack 가방"},
+        {s:"B", en:"Yes, it is. My mother bought it for me yesterday.", ko:"응, 맞아. 엄마가 어제 사 주셨어.", pron:"예스, 잇 이즈. 마이 마더 <b>봋</b> 잇 포 미 예스터데이", words:"bought 샀다 (buy의 과거) · for me 나를 위해 · yesterday 어제"},
+        {s:"A", en:"What color is it? It looks very nice.", ko:"무슨 색이야? 정말 예뻐 보여.", pron:"왓 <b>컬러</b> 이즈 잇? 잇 룩스 베리 나이스", words:"What color 무슨 색 · look ~처럼 보이다 · very nice 정말 좋은"},
+        {s:"B", en:"It is blue. It has many pockets, so I can put many things in it.", ko:"파란색이야. 주머니가 많아서 많은 것을 넣을 수 있어.", pron:"잇 이즈 블루. 잇 해즈 메니 <b>파킷츠</b>, 소 아이 캔 풋 메니 띵스 인 잇", words:"blue 파란 · has ~가 있다 · pocket 주머니 · so 그래서 · put 넣다 · many things 많은 것들"}
+      ]},
+    { cat:"현장학습", situation:"현장학습을 앞두고 준비해요.", title:"The Field Trip", grammar:"be going to ~ — '~할 거예요'. I can't wait for ~ — '~이 정말 기다려져요'.",
+      lines:[
+        {s:"A", en:"We are going on a field trip next Friday. Are you ready?", ko:"다음 주 금요일에 현장학습을 가. 준비됐어?", pron:"위 아 고잉 온 어 필드 <b>트립</b> 넥스트 프라이데이. 아 유 레디?", words:"go on a field trip 현장학습을 가다 · next Friday 다음 주 금요일 · ready 준비된"},
+        {s:"B", en:"Almost! What should I bring with me?", ko:"거의 다 됐어! 뭘 가져가야 해?", pron:"<b>올모스트</b>! 왓 슈드 아이 브링 위드 미?", words:"Almost 거의 · What 무엇을 · should ~해야 하다 · bring 가져가다 · with me 나와 함께"},
+        {s:"A", en:"Bring a lunch box, a water bottle, and a hat.", ko:"도시락, 물병, 모자를 가져와.", pron:"브링 어 런치 박스, 어 워터 <b>바틀</b>, 앤 어 햇", words:"lunch box 도시락 · water bottle 물병 · hat 모자"},
+        {s:"B", en:"Okay, I will. I can't wait for Friday!", ko:"알았어, 가져갈게. 금요일이 정말 기다려져!", pron:"오케이, 아이 윌. 아이 캔트 <b>웨잇</b> 포 프라이데이!", words:"I will ~할게요 · can't wait ~을 기다릴 수 없다 (정말 기대된다) · Friday 금요일"}
+      ]}
+  ],
+  h1: [
+    { cat:"온라인 학습", situation:"온라인으로 영어를 공부하는 방법에 대해 이야기해요.", title:"Learning English Online", grammar:"현재완료진행 I've been learning ~ since ~ 와 관계절 that are made for ~ / which helps ~.",
+      lines:[
+        {s:"A", en:"I've been learning English online since last year.", ko:"작년 이후로 온라인으로 영어를 배우고 있어.", pron:"아이브 빈 <b>러닝</b> 잉글리시 온라인 신스 라스트 이어", words:"I've been learning ~을 계속 배우고 있다 (현재완료진행) · online 온라인으로 · since ~이후로 · last year 작년"},
+        {s:"B", en:"That's interesting. How do you study every day?", ko:"재미있네. 매일 어떻게 공부해?", pron:"댓츠 <b>인트레스팅</b>. 하우 두 유 스터디 에브리 데이?", words:"interesting 재미있는 · How 어떻게 · study 공부하다 · every day 매일"},
+        {s:"A", en:"I watch short videos that are made for English learners.", ko:"영어 학습자를 위해 만들어진 짧은 영상을 봐.", pron:"아이 왓치 숏 비디오즈 댓 아 메이드 포 잉글리시 <b>러너즈</b>", words:"watch 보다 · short 짧은 · video 영상 · that ~하는 (관계대명사) · made 만들어진 (수동태) · learner 학습자"},
+        {s:"B", en:"That sounds useful. I've also tried an app which helps me remember new words.", ko:"유용하겠다. 나도 새 단어를 외우는 데 도움이 되는 앱을 써 봤어.", pron:"댓 사운즈 유스풀. 아이브 올소 <b>트라이드</b> 언 앱 위치 헬프스 미 리멤버 뉴 워즈", words:"sound ~하게 들리다 · useful 유용한 · tried 써 봤다 (현재완료) · app 앱 · which ~하는 (관계대명사) · remember 기억하다"}
+      ]},
+    { cat:"전공", situation:"대학 전공을 정하는 것에 대해 이야기해요.", title:"Choosing My Major", grammar:"관계대명사 which is growing fast 와 that help people ~. be interested in ~ — '~에 관심이 있다'.",
+      lines:[
+        {s:"A", en:"Have you thought about which major you want to choose?", ko:"어떤 전공을 선택할지 생각해 봤어?", pron:"해뷰 <b>쏫</b> 어바웃 위치 메이져 유 원트 투 추즈?", words:"Have you thought 생각해 봤니 (현재완료) · which 어느 · major 전공 · choose 선택하다"},
+        {s:"B", en:"Yes, I have. I'm interested in computer science, which is growing fast.", ko:"응, 생각해 봤어. 컴퓨터 과학에 관심이 있어. 빠르게 성장하는 분야거든.", pron:"예스, 아이 해브. 아임 <b>인터레스티드</b> 인 컴퓨터 사이언스, 위치 이즈 그로잉 패스트", words:"interested in ~에 관심이 있는 · computer science 컴퓨터 과학 · growing 성장하는 · fast 빠르게"},
+        {s:"A", en:"That's a popular choice. What makes it so interesting to you?", ko:"인기 있는 선택이네. 뭐가 그렇게 재미있어?", pron:"댓츠 어 <b>파퓰러</b> 초이스. 왓 메이크스 잇 소 인터레스팅 투 유?", words:"popular 인기 있는 · choice 선택 · What makes ~ 뭐가 ~하게 만드니"},
+        {s:"B", en:"I love solving problems, and I want to make apps that help people in their daily lives.", ko:"문제를 푸는 걸 좋아하고, 사람들의 일상생활에 도움이 되는 앱을 만들고 싶어.", pron:"아이 러브 <b>솔빙</b> 프라블럼즈, 앤 아이 원트 투 메이크 앱스 댓 헬프 피플 인 데어 데일리 라이브즈", words:"love solving ~하는 걸 좋아하다 · problem 문제 · want to ~하고 싶다 · daily 일상의 · life 생활"}
+      ]},
+    { cat:"토론", situation:"교복 착용에 대해 토론해요.", title:"A Debate About School Uniforms", grammar:"I think ~ because ~ 와 수동태 should be allowed to ~, 양보의 although.",
+      lines:[
+        {s:"A", en:"What do you think about our school uniforms?", ko:"우리 교복에 대해 어떻게 생각해?", pron:"왓 두 유 <b>씽크</b> 어바웃 아워 스쿨 유니폼즈?", words:"What do you think 어떻게 생각하니 · about ~에 대해 · uniform 교복"},
+        {s:"B", en:"I think uniforms are good because they make us feel equal.", ko:"교복은 좋다고 생각해. 우리를 평등하게 느끼게 하거든.", pron:"아이 씽크 유니폼즈 아 굿 비코즈 데이 메이크 어스 필 <b>이퀄</b>", words:"think ~라고 생각하다 · because ~때문에 · make ~ feel ~하게 느끼게 하다 · equal 평등한"},
+        {s:"A", en:"I see your point, but I think students should be allowed to express themselves.", ko:"네 말도 이해해. 하지만 학생들은 자신을 표현할 수 있어야 한다고 생각해.", pron:"아이 씨 유어 포인트, 벗 아이 씽크 스튜던츠 슈드 비 <b>얼라우드</b> 투 익스프레스 뎀셀브즈", words:"I see your point 네 말을 이해해 · but 하지만 · should be allowed ~하는 것이 허용되어야 한다 (수동태) · express 표현하다 · themselves 자기 자신"},
+        {s:"B", en:"That's true, although uniforms save time in the morning.", ko:"맞아. 그렇긴 해도 교복은 아침에 시간을 아껴 주잖아.", pron:"댓츠 트루, <b>올도우</b> 유니폼즈 세이브 타임 인 더 모닝", words:"true 사실인 · although ~이긴 해도 · save 아끼다 · time 시간 · morning 아침"}
+      ]},
+    { cat:"영화", situation:"영어 자막 없이 영화를 본 경험에 대해 이야기해요.", title:"A Movie in English", grammar:"과거형 watched / understood 와 계속적 관계대명사 which was very moving. without ~ — '~없이'.",
+      lines:[
+        {s:"A", en:"I watched a movie in English without subtitles last night.", ko:"어젯밤에 자막 없이 영어로 된 영화를 봤어.", pron:"아이 <b>왓치트</b> 어 무비 인 잉글리시 위드아웃 서브타이틀즈 라스트 나이트", words:"watched 봤다 · movie 영화 · without ~없이 · subtitle 자막 · last night 어젯밤"},
+        {s:"B", en:"Wow, that's amazing! Could you understand everything?", ko:"와, 대단하다! 모든 걸 이해할 수 있었어?", pron:"와우, 댓츠 <b>어메이징</b>! 쿠쥬 언더스탠드 에브리씽?", words:"amazing 놀라운 · Could you ~할 수 있었니 · understand 이해하다 · everything 모든 것"},
+        {s:"A", en:"Not everything, but I understood the main story, which was very moving.", ko:"모든 건 아니지만, 주된 이야기를 이해했어. 정말 감동적인 이야기였거든.", pron:"낫 에브리씽, 벗 아이 언더스투드 더 메인 스토리, 위치 워즈 베리 <b>무빙</b>", words:"Not everything 모든 건 아니야 · understood 이해했다 · main 주된 · story 이야기 · moving 감동적인"},
+        {s:"B", en:"That's great progress. Which movie was it?", ko:"정말 많이 늘었네. 어떤 영화였어?", pron:"댓츠 그레이트 <b>프로그레스</b>. 위치 무비 워즈 잇?", words:"great progress 큰 발전 · Which 어느"}
+      ]},
+    { cat:"바자회", situation:"자선 바자회를 계획해요.", title:"Planning a Charity Bazaar", grammar:"수동태 will be donated 와 관계절 that students made ~ / who need help. be going to hold ~.",
+      lines:[
+        {s:"A", en:"Our class is going to hold a charity bazaar next month.", ko:"우리 반이 다음 달에 자선 바자회를 열 거야.", pron:"아워 클래스 이즈 고잉 투 홀드 어 채러티 <b>바자</b> 넥스트 먼쓰", words:"hold 열다 · charity 자선 · bazaar 바자회 · next month 다음 달"},
+        {s:"B", en:"That sounds wonderful. What will we sell at the bazaar?", ko:"멋지다. 바자회에서 뭘 팔 거야?", pron:"댓 사운즈 <b>원더풀</b>. 왓 윌 위 셀 앳 더 바자?", words:"sound ~하게 들리다 · wonderful 멋진 · What 무엇을 · sell 팔다"},
+        {s:"A", en:"We will sell handmade goods that students made in art class.", ko:"미술 시간에 학생들이 만든 수공예품을 팔 거야.", pron:"위 윌 셀 <b>핸드메이드</b> 구즈 댓 스튜던츠 메이드 인 아트 클래스", words:"handmade 손으로 만든 · goods 물품 · that ~한 (관계대명사) · made 만들었다 · art class 미술 시간"},
+        {s:"B", en:"Great idea! All the money will be donated to children who need help.", ko:"좋은 생각이야! 모은 돈은 전부 도움이 필요한 아이들에게 기부될 거야.", pron:"그레이트 아이디어! 올 더 머니 윌 비 <b>도네이티드</b> 투 칠드런 후 니드 헬프", words:"All the money 모든 돈 · will be donated 기부될 것이다 (수동태) · child 아이 · who ~한 (관계대명사) · need 필요하다 · help 도움"}
+      ]},
+    { cat:"봉사", situation:"노인 복지 시설에서 봉사한 경험에 대해 이야기해요.", title:"A Volunteer Activity at a Nursing Home", grammar:"현재완료 Have you ever volunteered ~? 와 계속적 관계대명사 who were very happy ~. 과거형 visited / talked / sang.",
+      lines:[
+        {s:"A", en:"Have you ever volunteered at a nursing home?", ko:"노인 복지 시설에서 봉사해 본 적 있어?", pron:"해뷰 에버 <b>볼런티어드</b> 앳 어 너싱 홈?", words:"Have you ever volunteered ~해 본 적 있니 (현재완료) · volunteer 봉사하다 · nursing home 노인 복지 시설"},
+        {s:"B", en:"Yes, I have. I visited one last month with my classmates.", ko:"응, 있어. 지난달에 반 친구들이랑 한 곳에 갔어.", pron:"예스, 아이 해브. 아이 <b>비지티드</b> 원 라스트 먼쓰 위드 마이 클래스메이츠", words:"visited 방문했다 · last month 지난달 · classmate 반 친구"},
+        {s:"A", en:"What did you do there?", ko:"거기서 뭘 했어?", pron:"왓 <b>디쥬</b> 두 데어?", words:"What 무엇을 · did you do 했니 · there 거기서"},
+        {s:"B", en:"We talked with the elderly people, who were very happy to see us, and we sang songs together.", ko:"어르신들이랑 이야기를 나눴어. 우리를 보고 정말 기뻐하셨거든. 그리고 같이 노래를 불렀어.", pron:"위 <b>톡트</b> 위드 디 엘덜리 피플, 후 워 베리 해피 투 씨 어스, 앤 위 생 송스 투게더", words:"talked 이야기했다 · elderly 연세 드신 · people 사람들 · happy 기쁜 · see 보다 · sang 불렀다 · song 노래 · together 함께"}
+      ]},
+    { cat:"면접", situation:"첫 아르바이트 면접을 준비해요.", title:"My First Part-Time Job Interview", grammar:"간접의문문 why you want this job / when you can start 와 should practice ~ing. probably — 아마.",
+      lines:[
+        {s:"A", en:"I have a part-time job interview tomorrow. I'm a little nervous.", ko:"내일 아르바이트 면접이 있어. 조금 긴장돼.", pron:"아이 해브 어 파트타임 잡 <b>인터뷰</b> 투모로우. 아임 어 리틀 너버스", words:"have ~가 있다 · part-time job 아르바이트 · interview 면접 · tomorrow 내일 · a little 조금 · nervous 긴장한"},
+        {s:"B", en:"Don't worry. You should practice answering questions that interviewers often ask.", ko:"걱정 마. 면접관들이 자주 묻는 질문에 답하는 연습을 해야 해.", pron:"돈 워리. 유 슈드 <b>프랙티스</b> 앤서링 퀘스천즈 댓 인터뷰어즈 오프턴 애스크", words:"Don't worry 걱정 마 · should ~해야 하다 · practice 연습하다 · answer 답하다 · question 질문 · interviewer 면접관 · often 자주 · ask 묻다"},
+        {s:"A", en:"What kind of questions will they ask me?", ko:"어떤 질문을 할까?", pron:"왓 카인드 오브 <b>퀘스천즈</b> 윌 데이 애스크 미?", words:"What kind of 어떤 종류의 · will ~할 것이다 · ask 묻다"},
+        {s:"B", en:"They will probably ask why you want this job and when you can start.", ko:"아마 이 일을 왜 원하는지, 언제 시작할 수 있는지 물어볼 거야.", pron:"데이 윌 <b>프라버블리</b> 애스크 와이 유 원트 디스 잡 앤 웬 유 캔 스타트", words:"probably 아마 · why 왜 · want 원하다 · when 언제 · start 시작하다"}
+      ]},
+    { cat:"고향", situation:"고향을 외국인 친구에게 소개해요.", title:"Introducing My Hometown", grammar:"계속적 관계대명사 which is a small town ~ / which many tourists love. be famous for ~ — '~로 유명하다'.",
+      lines:[
+        {s:"A", en:"Where is your hometown?", ko:"네 고향이 어디야?", pron:"웨어 이즈 유어 <b>홈타운</b>?", words:"Where 어디 · hometown 고향"},
+        {s:"B", en:"My hometown is Yeonggwang, which is a small town in the southwest of Korea.", ko:"내 고향은 영광이야. 한국의 남서쪽에 있는 작은 마을이거든.", pron:"마이 홈타운 이즈 영광, 위치 이즈 어 스몰 <b>타운</b> 인 더 사우스웨스트 오브 코리아", words:"small 작은 · town 마을 · southwest 남서쪽 · Korea 한국"},
+        {s:"A", en:"What is it famous for?", ko:"뭐로 유명해?", pron:"왓 이즈 잇 <b>페이머스</b> 포?", words:"What 무엇 · famous 유명한 · for ~로"},
+        {s:"B", en:"It is famous for its beautiful beaches and delicious food, which many tourists love.", ko:"아름다운 해변과 맛있는 음식으로 유명해. 많은 관광객이 좋아하는 것들이거든.", pron:"잇 이즈 페이머스 포 잇츠 <b>뷰티풀</b> 비치즈 앤 딜리셔스 푸드, 위치 메니 투어리스츠 러브", words:"beautiful 아름다운 · beach 해변 · delicious 맛있는 · food 음식 · tourist 관광객 · love 좋아하다"}
+      ]},
+    { cat:"학교 규칙", situation:"학교 스마트폰 규칙에 대해 이야기해요.", title:"The Smartphone Rule", grammar:"have to ~ — '~해야 하다'. look up ~ — '~을 찾아보다'. because ~ 로 이유를 말해요.",
+      lines:[
+        {s:"A", en:"Did you hear about the new smartphone rule at school?", ko:"학교의 새 스마트폰 규칙에 대해 들었어?", pron:"<b>디쥬</b> 히어 어바웃 더 뉴 스마트폰 룰 앳 스쿨?", words:"Did you hear ~에 대해 들었니 · about ~에 대해 · new 새로운 · rule 규칙"},
+        {s:"B", en:"Yes, I did. We have to keep our phones in a box during class.", ko:"응, 들었어. 수업 시간에 휴대폰을 상자에 넣어 둬야 해.", pron:"예스, 아이 디드. 위 해브 투 킵 아워 <b>폰즈</b> 인 어 박스 듀링 클래스", words:"have to ~해야 하다 · keep 넣어 두다 · phone 휴대폰 · box 상자 · during ~동안"},
+        {s:"A", en:"I think it's a good rule because we can focus on our lessons.", ko:"좋은 규칙이라고 생각해. 수업에 집중할 수 있거든.", pron:"아이 씽크 잇츠 어 굿 룰 비코즈 위 캔 <b>포커스</b> 온 아워 레슨즈", words:"think ~라고 생각하다 · good 좋은 · because ~때문에 · focus on ~에 집중하다 · lesson 수업"},
+        {s:"B", en:"You're right, but sometimes we need our phones to look up information quickly.", ko:"맞아. 하지만 가끔 정보를 빨리 찾아보려면 휴대폰이 필요해.", pron:"유어 라이트, 벗 <b>썸타임즈</b> 위 니드 아워 폰즈 투 룩 업 인포메이션 퀵리", words:"right 맞는 · sometimes 가끔 · need 필요하다 · look up 찾아보다 · information 정보 · quickly 빨리"}
+      ]},
+    { cat:"악기", situation:"악기를 배우는 것에 대해 이야기해요.", title:"Learning a Musical Instrument", grammar:"현재완료진행 I've been learning ~ since ~ 와 조건문 If you keep practicing, you'll ~. keep ~ing — 계속 ~하다.",
+      lines:[
+        {s:"A", en:"I've been learning to play the guitar since September.", ko:"9월부터 기타를 배우고 있어.", pron:"아이브 빈 <b>러닝</b> 투 플레이 더 기타 신스 셉템버", words:"I've been learning ~을 계속 배우고 있다 (현재완료진행) · play the guitar 기타를 치다 · since ~이후로 · September 9월"},
+        {s:"B", en:"That's cool! How often do you practice?", ko:"멋지다! 얼마나 자주 연습해?", pron:"댓츠 쿨! 하우 <b>오픈</b> 두 유 프랙티스?", words:"cool 멋진 · How often 얼마나 자주 · practice 연습하다"},
+        {s:"A", en:"I practice for thirty minutes every day after I finish my homework.", ko:"숙제를 마친 뒤 매일 30분씩 연습해.", pron:"아이 <b>프랙티스</b> 포 써티 미닛츠 에브리 데이 애프터 아이 피니시 마이 홈워크", words:"practice 연습하다 · thirty minutes 30분 · every day 매일 · after ~뒤에 · finish 마치다 · homework 숙제"},
+        {s:"B", en:"That's great. If you keep practicing, you'll play really well someday.", ko:"잘하고 있네. 계속 연습하면 언젠가 정말 잘 칠 수 있을 거야.", pron:"댓츠 그레이트. 이프 유 킵 <b>프랙티싱</b>, 윌 플레이 리얼리 웰 썸데이", words:"keep practicing 계속 연습하다 · will ~할 것이다 · really 정말로 · well 잘 · someday 언젠가"}
+      ]}
+  ]
+},
+{
   date: "2026-11-29",
   label: "11월 29일 (일)",
   m1: [
@@ -704,7 +852,9 @@ var WORDS = {
     ["favorite","가장 좋아하는","페이버릿"],["useful","유용한","유스풀"],["usually","보통","유주얼리"],["notebook","노트","노트북"],["thousand","천","싸우전드"],
     ["drawing","그림 그리기","드로잉"],["picture","그림","픽처"],["sweep","쓸다","스윕"],["hungry","배고픈","헝그리"],["snack","간식","스낵"],
     ["bread","빵","브레드"],["juice","주스","주스"],["bakery","빵집","베이커리"],["lost","잃어버린","로스트"],["worry","걱정하다","워리"],
-    ["visit","방문하다","비짓"],["cool","멋진","쿨"],["difficult","어려운","디피컬트"],["practice","연습하다","프랙티스"],["weekend","주말","위켄드"]
+    ["visit","방문하다","비짓"],["cool","멋진","쿨"],["difficult","어려운","디피컬트"],["practice","연습하다","프랙티스"],["weekend","주말","위켄드"],
+    ["season","계절","시즌"],["breakfast","아침 식사","브렉퍼스트"],["backpack","가방","백팩"],["picnic","소풍","피크닉"],["weather","날씨","웨더"],
+    ["spring","봄","스프링"],["garden","정원 · 텃밭","가든"],["teacher","선생님","티처"],["color","색상","컬러"],["field trip","현장학습","필드 트립"]
   ]},
   h1: { target: 1500, targetLabel: "고1 공통영어 핵심 어휘 1,500개", list: [
     ["future","미래","퓨처"],["researcher","연구원","리서처"],["brain","뇌","브레인"],["especially","특히","이스페셜리"],["presentation","발표","프레젠테이션"],
@@ -716,7 +866,9 @@ var WORDS = {
     ["volunteer","봉사하다","볼런티어"],["meaningful","뜻깊은","미닝풀"],["speech","말하기 · 연설","스피치"],["contest","대회","컨테스트"],["protect","지키다","프로텍트"],
     ["confidence","자신감","컨피던스"],["pronunciation","발음","퍼넌시에이션"],["festival","축제","페스티벌"],["booth","부스","부쓰"],["pen pal","펜팔 친구","펜 팰"],
     ["article","기사","아티클"],["environment","환경","인바이런먼트"],["debate","토론","디베이트"],["affect","영향을 주다","어펙트"],["beautiful","아름다운","뷰티풀"],
-    ["traditional","전통적인","트래디셔널"],["improve","향상되다","임프루브"],["summary","요약","서머리"],["scholarship","장학금","스칼러십"],["stressed","스트레스를 받는","스트레스트"]
+    ["traditional","전통적인","트래디셔널"],["improve","향상되다","임프루브"],["summary","요약","서머리"],["scholarship","장학금","스칼러십"],["stressed","스트레스를 받는","스트레스트"],
+    ["major","전공","메이져"],["uniform","교복","유니폼"],["subtitle","자막","서브타이틀"],["charity","자선","채러티"],["donate","기부하다","도네이트"],
+    ["nursing home","노인 복지 시설","너싱 홈"],["interview","면접","인터뷰"],["hometown","고향","홈타운"],["famous","유명한","페이머스"],["guitar","기타","기타"]
   ]}
 };
 
@@ -778,7 +930,27 @@ var EBS_MAP = {
   "Planning Our Class Trip": { text: "EBSi 공통영어 — 여행·계획 단원 · EBSe 펀리딩 Level 7", url: "https://www.ebsi.co.kr" },
   "Sharing Study Tips": { text: "EBSi 공통영어 — 학습법·공부 단원 · EBSe 펀리딩 Level 7", url: "https://www.ebsi.co.kr" },
   "Applying for a Scholarship": { text: "EBSi 공통영어 — 장학금·진학 단원 · EBSe 펀리딩 Level 9", url: "https://www.ebsi.co.kr" },
-  "Dealing with Exam Stress": { text: "EBSi 공통영어 — 건강·스트레스 단원 · EBSe 펀리딩 Level 9", url: "https://www.ebsi.co.kr" }
+  "Dealing with Exam Stress": { text: "EBSi 공통영어 — 건강·스트레스 단원 · EBSe 펀리딩 Level 9", url: "https://www.ebsi.co.kr" },
+  "Taking the Bus to School": { text: "EBS 중학 영어 1 — 교통·일상 단원 · EBSe 펀리딩 Level 4", url: "https://mid.ebs.co.kr" },
+  "My Morning Routine": { text: "EBS 중학 영어 1 — 일과·습관 단원 · EBSe 펀리딩 Level 4", url: "https://mid.ebs.co.kr" },
+  "A School Picnic": { text: "EBS 중학 영어 1 — 소풍·야외 활동 단원 · EBSe 펀리딩 Level 5", url: "https://mid.ebs.co.kr" },
+  "My Favorite Season": { text: "EBS 중학 영어 1 — 계절·날씨 단원 · EBSe 펀리딩 Level 5", url: "https://mid.ebs.co.kr" },
+  "The School Garden": { text: "EBS 중학 영어 1 — 식물·자연 단원 · EBSe 펀리딩 Level 6", url: "https://mid.ebs.co.kr" },
+  "A Thank-You Note to My Teacher": { text: "EBS 중학 영어 1 — 감사·편지 단원 · EBSe 펀리딩 Level 5", url: "https://mid.ebs.co.kr" },
+  "My Favorite Book": { text: "EBS 중학 영어 1 — 책·독서 단원 · EBSe 펀리딩 Level 6", url: "https://mid.ebs.co.kr" },
+  "Break Time": { text: "EBS 중학 영어 1 — 학교생활·쉬는 시간 단원 · EBSe 펀리딩 Level 4", url: "https://mid.ebs.co.kr" },
+  "My New Backpack": { text: "EBS 중학 영어 1 — 물건·쇼핑 단원 · EBSe 펀리딩 Level 4", url: "https://mid.ebs.co.kr" },
+  "The Field Trip": { text: "EBS 중학 영어 1 — 현장학습·여행 단원 · EBSe 펀리딩 Level 6", url: "https://mid.ebs.co.kr" },
+  "Learning English Online": { text: "EBSi 공통영어 — 학습·온라인 단원 · EBSe 펀리딩 Level 7", url: "https://www.ebsi.co.kr" },
+  "Choosing My Major": { text: "EBSi 공통영어 — 진로·전공 단원 · EBSe 펀리딩 Level 8", url: "https://www.ebsi.co.kr" },
+  "A Debate About School Uniforms": { text: "EBSi 공통영어 — 토론·의견 단원 · EBSe 펀리딩 Level 9", url: "https://www.ebsi.co.kr" },
+  "A Movie in English": { text: "EBSi 공통영어 — 영화·문화 단원 · EBSe 펀리딩 Level 7", url: "https://www.ebsi.co.kr" },
+  "Planning a Charity Bazaar": { text: "EBSi 공통영어 — 봉사·행사 단원 · EBSe 펀리딩 Level 8", url: "https://www.ebsi.co.kr" },
+  "A Volunteer Activity at a Nursing Home": { text: "EBSi 공통영어 — 봉사·나눔 단원 · EBSe 펀리딩 Level 9", url: "https://www.ebsi.co.kr" },
+  "My First Part-Time Job Interview": { text: "EBSi 공통영어 — 면접·직업 단원 · EBSe 펀리딩 Level 8", url: "https://www.ebsi.co.kr" },
+  "Introducing My Hometown": { text: "EBSi 공통영어 — 고향·소개 단원 · EBSe 펀리딩 Level 7", url: "https://www.ebsi.co.kr" },
+  "The Smartphone Rule": { text: "EBSi 공통영어 — 학교 규칙·토론 단원 · EBSe 펀리딩 Level 9", url: "https://www.ebsi.co.kr" },
+  "Learning a Musical Instrument": { text: "EBSi 공통영어 — 음악·취미 단원 · EBSe 펀리딩 Level 7", url: "https://www.ebsi.co.kr" }
 };
 var EBS_DEFAULT = {
   m1: { text: "EBS 중학 영어 연계 · EBSe 펀리딩 Level 4~6", url: "https://mid.ebs.co.kr" },
