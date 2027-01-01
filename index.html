@@ -247,6 +247,154 @@ footer{margin-top:40px;color:var(--ink2);font-size:.82rem;text-align:center}
    ============================================================ */
 var BATCHES = [
 {
+  date: "2027-01-01",
+  label: "1월 1일 (금)",
+  m1: [
+    { cat:"현재진행·분실", situation:"우산을 찾고 있다고 말해요.", title:"I'm Looking for My Umbrella", review:true, ebs:"EBS 중학 영어 1 — 현재진행·학교생활 단원 · EBSe 펀리딩 Level 4", ebsUrl:"https://mid.ebs.co.kr", grammar:"be동사 + 동사-ing — 지금 하고 있는 일이에요. look for는 '~을 찾다'예요.",
+      lines:[
+        {s:"A", en:"What are you doing by the door?", ko:"문 옆에서 뭐 하고 있어?", pron:"왓 아 유 <b>두잉</b> 바이 더 도어?", words:"by ~옆에 · door 문"},
+        {s:"B", en:"I'm looking for my umbrella.", ko:"내 우산을 찾고 있어.", pron:"아임 <b>루킹</b> 포 마이 엄브렐러", words:"look for 찾다 · umbrella 우산"},
+        {s:"A", en:"Is it the blue one?", ko:"파란색 우산이야?", pron:"이즈 잇 더 <b>블루</b> 원?", words:"blue 파란 · one 것"},
+        {s:"B", en:"Yes, I left it here this morning.", ko:"응, 오늘 아침에 여기 두고 갔어.", pron:"예스, 아이 <b>레프트</b> 잇 히어 디스 모닝", words:"left 두고 갔다 · morning 아침"}
+      ]},
+    { cat:"시간 묻기·도서관", situation:"학교 도서관이 몇 시에 여는지 물어봐요.", title:"What Time Does the Library Open?", review:true, ebs:"EBS 중학 영어 1 — 시간 묻기·시설 단원 · EBSe 펀리딩 Level 4", ebsUrl:"https://mid.ebs.co.kr", grammar:"What time does + 주어 + 동사원형? — 여는 시간을 물어요.",
+      lines:[
+        {s:"A", en:"What time does the library open?", ko:"도서관은 몇 시에 열어?", pron:"왓 <b>타임</b> 더즈 더 라이브러리 오픈?", words:"what time 몇 시 · open 열다"},
+        {s:"B", en:"It opens at eight thirty.", ko:"8시 30분에 열어.", pron:"잇 <b>오픈즈</b> 앳 에잇 써티", words:"at ~에(시간) · thirty 30"},
+        {s:"A", en:"Can I borrow a book then?", ko:"그때 책을 빌릴 수 있어?", pron:"캔 아이 <b>바로우</b> 어 북 덴?", words:"borrow 빌리다 · then 그때"},
+        {s:"B", en:"Sure. Bring your student card.", ko:"물론. 학생증을 가져와.", pron:"슈어. <b>브링</b> 유어 스튜던트 카드", words:"bring 가져오다 · student card 학생증"}
+      ]},
+    { cat:"과거형·이웃 돕기", situation:"지난 주말에 이웃을 도왔다고 말해요.", title:"I Helped My Neighbor Last Weekend", review:true, ebs:"EBS 중학 영어 1 — 과거형·봉사 단원 · EBSe 펀리딩 Level 5", ebsUrl:"https://mid.ebs.co.kr", grammar:"동사-ed는 과거형이에요. last weekend는 '지난 주말'이에요.",
+      lines:[
+        {s:"A", en:"What did you do last weekend?", ko:"지난 주말에 뭐 했어?", pron:"왓 디드 유 <b>두</b> 래스트 위켄드?", words:"last 지난 · weekend 주말"},
+        {s:"B", en:"I helped my neighbor carry some boxes.", ko:"이웃이 상자 몇 개를 옮기는 걸 도왔어.", pron:"아이 <b>헬프트</b> 마이 네이버 캐리 썸 박시즈", words:"help 돕다 · neighbor 이웃 · carry 옮기다"},
+        {s:"A", en:"That was very kind of you.", ko:"정말 친절했네.", pron:"댓 워즈 베리 <b>카인드</b> 오브 유", words:"kind 친절한"},
+        {s:"B", en:"She gave me some warm tea.", ko:"그분이 따뜻한 차를 주셨어.", pron:"쉬 <b>게이브</b> 미 썸 웜 티", words:"gave 주었다 · warm 따뜻한"}
+      ]},
+    { cat:"시간표·요일", situation:"금요일에 음악 수업이 있다고 말해요.", title:"We Have Music on Fridays", ebs:"EBS 중학 영어 1 — 시간표·요일 단원 · EBSe 펀리딩 Level 4", ebsUrl:"https://mid.ebs.co.kr", grammar:"on + 요일 복수형(Fridays) — 매주 그 요일이에요.",
+      lines:[
+        {s:"A", en:"What classes do you have today?", ko:"오늘 무슨 수업이 있어?", pron:"왓 <b>클래시즈</b> 두 유 해브 투데이?", words:"class 수업 · today 오늘"},
+        {s:"B", en:"We have music on Fridays.", ko:"금요일마다 음악 수업이 있어.", pron:"위 해브 <b>뮤직</b> 온 프라이데이즈", words:"music 음악 · Friday 금요일"},
+        {s:"A", en:"Do you sing in music class?", ko:"음악 시간에 노래도 불러?", pron:"두 유 <b>싱</b> 인 뮤직 클래스?", words:"sing 노래하다"},
+        {s:"B", en:"Yes, and we play the recorder, too.", ko:"응, 리코더도 불어.", pron:"예스, 앤 위 <b>플레이</b> 더 리코더, 투", words:"recorder 리코더 · too ~도"}
+      ]},
+    { cat:"명령문·학교 규칙", situation:"수업에 늦지 말라고 말해요.", title:"Don't Be Late for Class", ebs:"EBS 중학 영어 1 — 명령문·규칙 단원 · EBSe 펀리딩 Level 4", ebsUrl:"https://mid.ebs.co.kr", grammar:"Don't + 동사원형 — '~하지 마'예요. be late for는 '~에 늦다'예요.",
+      lines:[
+        {s:"A", en:"Hurry up! The bell will ring soon.", ko:"서둘러! 곧 종이 울릴 거야.", pron:"<b>허리</b> 업! 더 벨 윌 링 순", words:"hurry up 서두르다 · bell 종 · soon 곧"},
+        {s:"B", en:"I'm coming. Wait for me!", ko:"가고 있어. 기다려 줘!", pron:"아임 <b>커밍</b>. 웨잇 포 미!", words:"wait for 기다리다"},
+        {s:"A", en:"Don't be late for class again.", ko:"다시는 수업에 늦지 마.", pron:"돈트 비 <b>레이트</b> 포 클래스 어겐", words:"late 늦은 · again 다시"},
+        {s:"B", en:"Sorry, I woke up late today.", ko:"미안, 오늘 늦게 일어났어.", pron:"쏘리, 아이 <b>워욱</b> 업 레이트 투데이", words:"woke up 일어났다"}
+      ]},
+    { cat:"현재진행·미술", situation:"지금 포스터를 만들고 있다고 말해요.", title:"I Am Making a Poster Now", ebs:"EBS 중학 영어 1 — 현재진행·미술 단원 · EBSe 펀리딩 Level 5", ebsUrl:"https://mid.ebs.co.kr", grammar:"am/is/are + 동사-ing — 지금 진행 중인 일이에요.",
+      lines:[
+        {s:"A", en:"What are you making now?", ko:"지금 뭐 만들고 있어?", pron:"왓 아 유 <b>메이킹</b> 나우?", words:"make 만들다 · now 지금"},
+        {s:"B", en:"I am making a poster for the festival.", ko:"축제를 위한 포스터를 만들고 있어.", pron:"아이 앰 <b>메이킹</b> 어 포스터 포 더 페스티벌", words:"poster 포스터 · festival 축제"},
+        {s:"A", en:"The colors look bright and fun.", ko:"색이 밝고 재미있어 보여.", pron:"더 <b>컬러즈</b> 룩 브라이트 앤 펀", words:"color 색 · bright 밝은 · fun 재미있는"},
+        {s:"B", en:"Thanks. I'm drawing a big sun.", ko:"고마워. 큰 태양을 그리고 있어.", pron:"땡크스. 아임 <b>드로잉</b> 어 빅 썬", words:"draw 그리다 · sun 태양"}
+      ]},
+    { cat:"want to·장래 희망", situation:"소방관이 되고 싶다고 말해요.", title:"I Want to Be a Firefighter", ebs:"EBS 중학 영어 1 — 장래 희망 단원 · EBSe 펀리딩 Level 5", ebsUrl:"https://mid.ebs.co.kr", grammar:"want to + 동사원형 — '~하고 싶다'예요.",
+      lines:[
+        {s:"A", en:"What do you want to be someday?", ko:"언젠가 뭐가 되고 싶어?", pron:"왓 두 유 <b>원트</b> 투 비 썸데이?", words:"someday 언젠가"},
+        {s:"B", en:"I want to be a firefighter.", ko:"소방관이 되고 싶어.", pron:"아이 원트 투 비 어 <b>파이어파이터</b>", words:"firefighter 소방관"},
+        {s:"A", en:"Why do you like that job?", ko:"왜 그 직업을 좋아해?", pron:"와이 두 유 <b>라이크</b> 댓 잡?", words:"job 직업"},
+        {s:"B", en:"I want to help people in danger.", ko:"위험에 처한 사람들을 돕고 싶어.", pron:"아이 원트 투 <b>헬프</b> 피플 인 데인저", words:"people 사람들 · danger 위험"}
+      ]},
+    { cat:"일반동사 부정·음식", situation:"매운 음식을 좋아하지 않는다고 말해요.", title:"He Doesn't Like Spicy Food", ebs:"EBS 중학 영어 1 — 일반동사 부정·음식 단원 · EBSe 펀리딩 Level 4", ebsUrl:"https://mid.ebs.co.kr", grammar:"주어가 he/she면 doesn't + 동사원형으로 부정해요.",
+      lines:[
+        {s:"A", en:"Does your brother like spicy food?", ko:"네 형은 매운 음식을 좋아해?", pron:"더즈 유어 <b>브라더</b> 라이크 스파이시 푸드?", words:"brother 형·남동생 · spicy 매운"},
+        {s:"B", en:"No, he doesn't like it at all.", ko:"아니, 전혀 좋아하지 않아.", pron:"노, 히 <b>더즌트</b> 라이크 잇 앳 올", words:"at all 전혀"},
+        {s:"A", en:"What does he eat for lunch?", ko:"점심으로 뭘 먹어?", pron:"왓 더즈 히 <b>잇</b> 포 런치?", words:"eat 먹다 · lunch 점심"},
+        {s:"B", en:"He usually eats rice and soup.", ko:"보통 밥과 국을 먹어.", pron:"히 유주얼리 <b>잇츠</b> 라이스 앤 수프", words:"rice 밥 · soup 국·수프"}
+      ]},
+    { cat:"과거형 의문문·방학", situation:"겨울방학 동안 무엇을 했는지 물어봐요.", title:"What Did You Do During Winter Break?", ebs:"EBS 중학 영어 1 — 과거형 의문문·방학 단원 · EBSe 펀리딩 Level 6", ebsUrl:"https://mid.ebs.co.kr", grammar:"What did you do ~? — 과거에 한 일을 물어요. during은 '~동안'이에요.",
+      lines:[
+        {s:"A", en:"What did you do during winter break?", ko:"겨울방학 동안 뭐 했어?", pron:"왓 디드 유 두 <b>듀어링</b> 윈터 브레이크?", words:"during ~동안 · winter break 겨울방학"},
+        {s:"B", en:"I visited my cousins in Busan.", ko:"부산에 있는 사촌들을 방문했어.", pron:"아이 <b>비지티드</b> 마이 커즌즈 인 부산", words:"visit 방문하다 · cousin 사촌"},
+        {s:"A", en:"Did you see the sea there?", ko:"거기서 바다를 봤어?", pron:"디드 유 <b>씨</b> 더 씨 데어?", words:"sea 바다 · there 거기서"},
+        {s:"B", en:"Yes, the waves were really big.", ko:"응, 파도가 정말 컸어.", pron:"예스, 더 <b>웨이브즈</b> 워 릴리 빅", words:"wave 파도 · big 큰"}
+      ]},
+    { cat:"제안·교실 청소", situation:"함께 교실을 청소하자고 제안해요.", title:"Let's Clean Our Classroom Together", ebs:"EBS 중학 영어 1 — 제안·학교생활 단원 · EBSe 펀리딩 Level 4", ebsUrl:"https://mid.ebs.co.kr", grammar:"Let's + 동사원형 — '~하자' 제안이에요. together는 '함께'예요.",
+      lines:[
+        {s:"A", en:"Our classroom looks messy today.", ko:"오늘 우리 교실이 지저분해 보여.", pron:"아워 클래스룸 룩스 <b>메시</b> 투데이", words:"messy 지저분한"},
+        {s:"B", en:"Let's clean it together after lunch.", ko:"점심 후에 함께 청소하자.", pron:"렛츠 <b>클린</b> 잇 투게더 애프터 런치", words:"clean 청소하다 · together 함께"},
+        {s:"A", en:"I'll sweep the floor.", ko:"내가 바닥을 쓸게.", pron:"아일 <b>스윕</b> 더 플로어", words:"sweep 쓸다 · floor 바닥"},
+        {s:"B", en:"And I'll wipe the desks.", ko:"그리고 나는 책상을 닦을게.", pron:"앤 아일 <b>와이프</b> 더 데스크스", words:"wipe 닦다 · desk 책상"}
+      ]}
+  ],
+  h1: [
+    { cat:"관계사·추억", situation:"사진이 수학여행을 떠올리게 한다고 말해요.", title:"This Photo Reminds Me of Our Field Trip", review:true, ebs:"EBSi 공통영어 — 관계사·추억 단원 · EBSe 펀리딩 Level 7", ebsUrl:"https://www.ebsi.co.kr", grammar:"remind A of B — 'A에게 B를 떠올리게 하다'예요.",
+      lines:[
+        {s:"A", en:"Why are you smiling at that photo?", ko:"왜 그 사진을 보며 웃고 있어?", pron:"와이 아 유 <b>스마일링</b> 앳 댓 포토?", words:"smile 웃다 · photo 사진"},
+        {s:"B", en:"This photo reminds me of our field trip.", ko:"이 사진이 우리 수학여행을 떠올리게 해.", pron:"디스 포토 리<b>마인즈</b> 미 오브 아워 필드 트립", words:"remind of 떠올리게 하다 · field trip 수학여행"},
+        {s:"A", en:"That was the day we got lost in the museum.", ko:"박물관에서 길을 잃었던 날이네.", pron:"댓 워즈 더 데이 위 갓 <b>로스트</b> 인 더 뮤지엄", words:"get lost 길을 잃다 · museum 박물관"},
+        {s:"B", en:"We laughed about it all the way home.", ko:"집에 오는 내내 그걸로 웃었지.", pron:"위 <b>래프트</b> 어바웃 잇 올 더 웨이 홈", words:"laugh 웃다 · all the way 내내"}
+      ]},
+    { cat:"현재완료·학습 기간", situation:"영어를 얼마나 오래 공부했는지 물어봐요.", title:"How Long Have You Studied English?", review:true, ebs:"EBSi 공통영어 — 현재완료·학습 단원 · EBSe 펀리딩 Level 7", ebsUrl:"https://www.ebsi.co.kr", grammar:"How long have you + 과거분사? — 지금까지의 기간을 물어요.",
+      lines:[
+        {s:"A", en:"How long have you studied English?", ko:"영어를 얼마나 오래 공부했어?", pron:"하우 <b>롱</b> 해브 유 스터디드 잉글리시?", words:"how long 얼마나 오래 · study 공부하다"},
+        {s:"B", en:"I've studied it for about six years.", ko:"약 6년 동안 공부했어.", pron:"아이브 <b>스터디드</b> 잇 포 어바웃 식스 이어즈", words:"for ~동안 · about 약"},
+        {s:"A", en:"No wonder your pronunciation is so clear.", ko:"발음이 그렇게 정확한 것도 당연하네.", pron:"노 <b>원더</b> 유어 프러넌시에이션 이즈 소 클리어", words:"no wonder 당연하다 · pronunciation 발음 · clear 정확한"},
+        {s:"B", en:"I still make mistakes, but I keep practicing.", ko:"아직 실수는 하지만 계속 연습해.", pron:"아이 스틸 메이크 미<b>스테이크스</b>, 벗 아이 킵 프랙티싱", words:"mistake 실수 · keep ~ing 계속 ~하다"}
+      ]},
+    { cat:"수동태·일정", situation:"보고서를 예정보다 일찍 끝냈다고 말해요.", title:"We Finished the Report Ahead of Schedule", review:true, ebs:"EBSi 공통영어 — 일정·과제 단원 · EBSe 펀리딩 Level 8", ebsUrl:"https://www.ebsi.co.kr", grammar:"ahead of schedule — '예정보다 일찍'이라는 표현이에요.",
+      lines:[
+        {s:"A", en:"Is the team report ready yet?", ko:"팀 보고서 준비됐어?", pron:"이즈 더 팀 리<b>포트</b> 레디 옛?", words:"report 보고서 · ready 준비된 · yet 벌써"},
+        {s:"B", en:"Yes, we finished it ahead of schedule.", ko:"응, 예정보다 일찍 끝냈어.", pron:"예스, 위 <b>피니시트</b> 잇 어헤드 오브 스케줄", words:"finish 끝내다 · ahead of schedule 예정보다 일찍"},
+        {s:"A", en:"Great. Now we can review it carefully.", ko:"좋아. 이제 꼼꼼히 검토할 수 있겠다.", pron:"그레이트. 나우 위 캔 리<b>뷰</b> 잇 캐어풀리", words:"review 검토하다 · carefully 꼼꼼히"},
+        {s:"B", en:"Let's check the charts one more time.", ko:"차트를 한 번 더 확인하자.", pron:"렛츠 첵 더 <b>차츠</b> 원 모어 타임", words:"chart 차트 · one more time 한 번 더"}
+      ]},
+    { cat:"관계사 who·수면", situation:"잘 자는 학생이 더 많이 기억한다고 말해요.", title:"Students Who Sleep Well Remember More", ebs:"EBSi 공통영어 — 관계대명사 who·건강 단원 · EBSe 펀리딩 Level 7", ebsUrl:"https://www.ebsi.co.kr", grammar:"who는 사람을 수식하는 관계대명사예요.",
+      lines:[
+        {s:"A", en:"I keep forgetting what I studied last night.", ko:"어젯밤 공부한 걸 자꾸 잊어버려.", pron:"아이 킵 포<b>게팅</b> 왓 아이 스터디드 래스트 나잇", words:"keep ~ing 자꾸 ~하다 · forget 잊다"},
+        {s:"B", en:"Students who sleep well remember more.", ko:"잘 자는 학생들이 더 많이 기억한대.", pron:"스튜던츠 후 <b>슬립</b> 웰 리멤버 모어", words:"sleep 자다 · remember 기억하다"},
+        {s:"A", en:"So cramming all night doesn't help much.", ko:"그러니까 밤새 벼락치기는 별로 도움이 안 되네.", pron:"소 <b>크래밍</b> 올 나잇 더즌트 헬프 머치", words:"cram 벼락치기하다 · all night 밤새"},
+        {s:"B", en:"Exactly. A regular routine works better.", ko:"맞아. 규칙적인 생활이 더 효과적이야.", pron:"이그<b>잭틀리</b>. 어 레귤러 루틴 워크스 베터", words:"exactly 맞아 · regular 규칙적인 · routine 생활 습관"}
+      ]},
+    { cat:"현재완료 just·과제", situation:"숙제를 막 끝냈다고 말해요.", title:"I've Just Finished My Homework", ebs:"EBSi 공통영어 — 현재완료·학교생활 단원 · EBSe 펀리딩 Level 7", ebsUrl:"https://www.ebsi.co.kr", grammar:"have just + 과거분사 — '막 ~했다'예요.",
+      lines:[
+        {s:"A", en:"Are you still working on your homework?", ko:"아직 숙제하고 있어?", pron:"아 유 스틸 <b>워킹</b> 온 유어 홈워크?", words:"still 아직 · work on ~을 하다"},
+        {s:"B", en:"No, I've just finished it.", ko:"아니, 막 끝냈어.", pron:"노, 아이브 <b>저스트</b> 피니시트 잇", words:"just 막 · finish 끝내다"},
+        {s:"A", en:"Then let's take a short break outside.", ko:"그럼 밖에서 짧게 쉬자.", pron:"덴 렛츠 테이크 어 <b>쇼트</b> 브레이크 아웃사이드", words:"take a break 쉬다 · outside 밖에서"},
+        {s:"B", en:"Good idea. I need some fresh air.", ko:"좋은 생각이야. 신선한 공기가 필요해.", pron:"굿 아이<b>디어</b>. 아이 니드 썸 프레시 에어", words:"idea 생각 · fresh air 신선한 공기"}
+      ]},
+    { cat:"가정법·시간", situation:"시간이 더 있으면 동아리에 가입하겠다고 말해요.", title:"If I Had More Time, I Would Join the Club", ebs:"EBSi 공통영어 — 가정법 과거·동아리 단원 · EBSe 펀리딩 Level 8", ebsUrl:"https://www.ebsi.co.kr", grammar:"If + 과거형, would + 동사원형 — 현재 사실과 반대되는 가정이에요.",
+      lines:[
+        {s:"A", en:"Why don't you join the photography club?", ko:"사진 동아리에 왜 가입하지 않아?", pron:"와이 돈트 유 <b>조인</b> 더 퍼토그래피 클럽?", words:"join 가입하다 · photography 사진"},
+        {s:"B", en:"If I had more time, I would join it.", ko:"시간이 더 있으면 가입할 텐데.", pron:"이프 아이 <b>해드</b> 모어 타임, 아이 우드 조인 잇", words:"had 가졌다(have의 과거) · would ~할 텐데"},
+        {s:"A", en:"You can come only on Fridays.", ko:"금요일에만 와도 돼.", pron:"유 캔 컴 <b>온리</b> 온 프라이데이즈", words:"only 오직"},
+        {s:"B", en:"Really? Then I'll sign up this week.", ko:"정말? 그럼 이번 주에 신청할게.", pron:"<b>릴리</b>? 덴 아일 사인 업 디스 윅", words:"sign up 신청하다"}
+      ]},
+    { cat:"decide to·진로", situation:"과학 캠프에 지원하기로 결정했다고 말해요.", title:"I Decided to Apply for the Science Camp", ebs:"EBSi 공통영어 — 진로·지원 단원 · EBSe 펀리딩 Level 8", ebsUrl:"https://www.ebsi.co.kr", grammar:"decide to + 동사원형, apply for는 '~에 지원하다'예요.",
+      lines:[
+        {s:"A", en:"Have you chosen a summer program yet?", ko:"여름 프로그램 골랐어?", pron:"해브 유 <b>초즌</b> 어 썸머 프로그램 옛?", words:"choose 고르다 · program 프로그램"},
+        {s:"B", en:"I decided to apply for the science camp.", ko:"과학 캠프에 지원하기로 결정했어.", pron:"아이 디<b>사이디드</b> 투 어플라이 포 더 사이언스 캠프", words:"decide 결정하다 · apply for 지원하다"},
+        {s:"A", en:"The application form looks quite long.", ko:"신청서가 꽤 길어 보이던데.", pron:"디 애플리<b>케이션</b> 폼 룩스 콰이트 롱", words:"application 신청 · form 양식 · quite 꽤"},
+        {s:"B", en:"I'll start with the essay tonight.", ko:"오늘 밤 에세이부터 시작할게.", pron:"아일 <b>스타트</b> 위드 디 에세이 투나잇", words:"start with ~부터 시작하다 · essay 에세이"}
+      ]},
+    { cat:"be interested in·진로", situation:"의사가 되는 데 관심이 있다고 말해요.", title:"She Is Interested in Becoming a Doctor", ebs:"EBSi 공통영어 — 진로·관심 단원 · EBSe 펀리딩 Level 7", ebsUrl:"https://www.ebsi.co.kr", grammar:"be interested in + 동명사 — '~에 관심이 있다'예요.",
+      lines:[
+        {s:"A", en:"What does your sister want to do in the future?", ko:"네 누나는 장래에 뭘 하고 싶어 해?", pron:"왓 더즈 유어 <b>시스터</b> 원트 투 두 인 더 퓨처?", words:"future 미래"},
+        {s:"B", en:"She is interested in becoming a doctor.", ko:"의사가 되는 데 관심이 있어.", pron:"쉬 이즈 <b>인트레스티드</b> 인 비커밍 어 닥터", words:"be interested in ~에 관심이 있다 · become 되다"},
+        {s:"A", en:"She volunteers at a hospital, right?", ko:"병원에서 봉사활동도 하지?", pron:"쉬 볼런<b>티어즈</b> 앳 어 하스피틀, 라이트?", words:"volunteer 봉사하다 · hospital 병원"},
+        {s:"B", en:"Yes, she helps elderly patients every Saturday.", ko:"응, 매주 토요일 노인 환자들을 도와.", pron:"예스, 쉬 헬프스 <b>엘덜리</b> 페이션츠 에브리 새터데이", words:"elderly 노인의 · patient 환자"}
+      ]},
+    { cat:"과거완료·영화", situation:"도착했을 때 영화가 이미 시작했다고 말해요.", title:"By the Time We Arrived, the Movie Had Started", ebs:"EBSi 공통영어 — 과거완료·일상 단원 · EBSe 펀리딩 Level 9", ebsUrl:"https://www.ebsi.co.kr", grammar:"By the time + 과거, had + 과거분사 — 그때 이미 끝난 일이에요.",
+      lines:[
+        {s:"A", en:"Did you catch the beginning of the movie?", ko:"영화 시작 부분을 봤어?", pron:"디드 유 <b>캐치</b> 더 비기닝 오브 더 무비?", words:"catch 보다·잡다 · beginning 시작"},
+        {s:"B", en:"No. By the time we arrived, it had already started.", ko:"아니. 우리가 도착했을 때는 이미 시작했더라고.", pron:"노. 바이 더 <b>타임</b> 위 어라이브드, 잇 해드 올레디 스타티드", words:"by the time ~할 때쯤 · arrive 도착하다 · already 이미"},
+        {s:"A", en:"The traffic must have been terrible.", ko:"차가 엄청 막혔나 보네.", pron:"더 <b>트래픽</b> 머스트 해브 빈 테러블", words:"traffic 교통 · terrible 끔찍한"},
+        {s:"B", en:"It took us an hour to get there.", ko:"거기까지 한 시간 걸렸어.", pron:"잇 <b>툭</b> 어스 언 아워 투 겟 데어", words:"took 걸렸다 · hour 시간"}
+      ]},
+    { cat:"the reason why·동아리", situation:"이 동아리를 고른 이유를 말해요.", title:"The Reason Why I Chose This Club", ebs:"EBSi 공통영어 — 관계부사 why·동아리 단원 · EBSe 펀리딩 Level 8", ebsUrl:"https://www.ebsi.co.kr", grammar:"The reason why + 주어 + 동사 — '~한 이유'예요.",
+      lines:[
+        {s:"A", en:"What made you choose the debate club?", ko:"왜 토론 동아리를 골랐어?", pron:"왓 메이드 유 <b>추즈</b> 더 디베이트 클럽?", words:"choose 고르다 · debate 토론"},
+        {s:"B", en:"The reason why I chose it is simple.", ko:"내가 이걸 고른 이유는 간단해.", pron:"더 <b>리즌</b> 와이 아이 초즈 잇 이즈 심플", words:"reason 이유 · simple 간단한"},
+        {s:"A", en:"Let me guess. You like arguing?", ko:"맞혀 볼게. 논쟁하는 걸 좋아해?", pron:"렛 미 <b>게스</b>. 유 라이크 아규잉?", words:"guess 추측하다 · argue 논쟁하다"},
+        {s:"B", en:"I want to express my ideas clearly.", ko:"내 생각을 명확하게 표현하고 싶어.", pron:"아이 원트 투 익스<b>프레스</b> 마이 아이디어즈 클리어리", words:"express 표현하다 · clearly 명확하게"}
+      ]}
+  ]
+},
+{
   date: "2026-12-31",
   label: "12월 31일 (목)",
   m1: [
